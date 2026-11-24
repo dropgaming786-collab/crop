@@ -1,9 +1,9 @@
-# AgriVision AI — Cloud & Edge Production Dependencies
-# Hugging Face Spaces (Linux Free Tier) & Local Windows Execution
-
-# Core Deep Learning & Computer Vision
+# Fast CPU wheels for Streamlit Community Cloud (speeds up deployment 5x)
+--extra-index-url https://download.pytorch.org/whl/cpu
 torch
 torchvision
+
+# Neural Model & ONNX Runtime
 onnx>=1.17.0
 onnxruntime>=1.19.0; sys_platform != 'win32'
 onnxruntime-directml>=1.19.0; sys_platform == 'win32'
@@ -24,4 +24,3 @@ streamlit>=1.38.0
 # Agronomic Utilities & Edge Enhancements
 tqdm>=4.67.0
 albumentations>=1.4.0
-huggingface_hub>=0.23.0
