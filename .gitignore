@@ -1,0 +1,18 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+*.log
+
+# Caches and environments
+.env
+.venv
+env/
+venv/
+ENV/
+.idea/
+.vscode/
+
+# Large documents & local temp outputs
+*.docx
+test_comp.jpg

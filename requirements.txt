@@ -1,0 +1,27 @@
+# AgriVision AI — Cloud & Edge Production Dependencies
+# Hugging Face Spaces (Linux Free Tier) & Local Windows Execution
+
+# Core Deep Learning & Computer Vision
+torch
+torchvision
+onnx>=1.17.0
+onnxruntime>=1.19.0; sys_platform != 'win32'
+onnxruntime-directml>=1.19.0; sys_platform == 'win32'
+opencv-python-headless>=4.10.0
+
+# Scientific & Visual Data Processing
+numpy
+pandas
+Pillow
+matplotlib
+scikit-learn
+scikit-image
+seaborn>=0.13.0
+
+# Web Application Framework
+streamlit>=1.38.0
+
+# Agronomic Utilities & Edge Enhancements
+tqdm>=4.67.0
+albumentations>=1.4.0
+huggingface_hub>=0.23.0
