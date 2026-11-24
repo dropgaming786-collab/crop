@@ -40,7 +40,8 @@ def format_crop_disease(crop: str, disease: str) -> str:
     return f"{crop} — {clean_d}"
 
 # Ensure project root is in sys.path
-PROJECT_ROOT = Path(__file__).resolve().parent.parent
+_current_dir = Path(__file__).resolve().parent
+PROJECT_ROOT = _current_dir.parent if _current_dir.name == "app" else _current_dir
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
