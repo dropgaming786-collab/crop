@@ -1,11 +1,10 @@
 ---
-title: AgriVision AI - Precision Edge Agritech
+title: AgriVision AI - Precision Edge Diagnostics
 emoji: 🌱
 colorFrom: green
-colorTo: emerald
-sdk: streamlit
-sdk_version: 1.40.1
-app_file: app.py
+colorTo: green
+sdk: static
+app_file: index.html
 pinned: false
 license: mit
 ---

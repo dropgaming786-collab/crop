@@ -1,0 +1,389 @@
+{
+  "class_names": [
+    "Apple___Apple_scab",
+    "Apple___Black_rot",
+    "Apple___Cedar_apple_rust",
+    "Apple___healthy",
+    "Blueberry___healthy",
+    "Cherry_(including_sour)___Powdery_mildew",
+    "Cherry_(including_sour)___healthy",
+    "Corn_(maize)___Cercospora_leaf_spot_Gray_leaf_spot",
+    "Corn_(maize)___Common_rust_",
+    "Corn_(maize)___Northern_Leaf_Blight",
+    "Corn_(maize)___healthy",
+    "Grape___Black_rot",
+    "Grape___Esca_(Black_Measles)",
+    "Grape___Leaf_blight_(Isariopsis_Leaf_Spot)",
+    "Grape___healthy",
+    "Orange___Haunglongbing_(Citrus_greening)",
+    "Peach___Bacterial_spot",
+    "Peach___healthy",
+    "Pepper,_bell___Bacterial_spot",
+    "Pepper,_bell___healthy",
+    "Potato___Early_blight",
+    "Potato___Late_blight",
+    "Potato___healthy",
+    "Raspberry___healthy",
+    "Soybean___healthy",
+    "Squash___Powdery_mildew",
+    "Strawberry___Leaf_scorch",
+    "Strawberry___healthy",
+    "Tomato___Bacterial_spot",
+    "Tomato___Early_blight",
+    "Tomato___Late_blight",
+    "Tomato___Leaf_Mold",
+    "Tomato___Septoria_leaf_spot",
+    "Tomato___Spider_mites Two-spotted_spider_mite",
+    "Tomato___Target_Spot",
+    "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+    "Tomato___Tomato_mosaic_virus",
+    "Tomato___healthy"
+  ],
+  "display_names": {
+    "Apple___Apple_scab": "Apple — Apple scab",
+    "Apple___Black_rot": "Apple — Black rot",
+    "Apple___Cedar_apple_rust": "Apple — Cedar apple rust",
+    "Apple___healthy": "Apple — healthy",
+    "Blueberry___healthy": "Blueberry — healthy",
+    "Cherry_(including_sour)___Powdery_mildew": "Cherry (including sour) — Powdery mildew",
+    "Cherry_(including_sour)___healthy": "Cherry (including sour) — healthy",
+    "Corn_(maize)___Cercospora_leaf_spot_Gray_leaf_spot": "Corn (maize) — Cercospora leaf spot Gray leaf spot",
+    "Corn_(maize)___Common_rust_": "Corn (maize) — Common rust ",
+    "Corn_(maize)___Northern_Leaf_Blight": "Corn (maize) — Northern Leaf Blight",
+    "Corn_(maize)___healthy": "Corn (maize) — healthy",
+    "Grape___Black_rot": "Grape — Black rot",
+    "Grape___Esca_(Black_Measles)": "Grape — Esca (Black Measles)",
+    "Grape___Leaf_blight_(Isariopsis_Leaf_Spot)": "Grape — Leaf blight (Isariopsis Leaf Spot)",
+    "Grape___healthy": "Grape — healthy",
+    "Orange___Haunglongbing_(Citrus_greening)": "Orange — Haunglongbing (Citrus greening)",
+    "Peach___Bacterial_spot": "Peach — Bacterial spot",
+    "Peach___healthy": "Peach — healthy",
+    "Pepper,_bell___Bacterial_spot": "Pepper, bell — Bacterial spot",
+    "Pepper,_bell___healthy": "Pepper, bell — healthy",
+    "Potato___Early_blight": "Potato — Early blight",
+    "Potato___Late_blight": "Potato — Late blight",
+    "Potato___healthy": "Potato — healthy",
+    "Raspberry___healthy": "Raspberry — healthy",
+    "Soybean___healthy": "Soybean — healthy",
+    "Squash___Powdery_mildew": "Squash — Powdery mildew",
+    "Strawberry___Leaf_scorch": "Strawberry — Leaf scorch",
+    "Strawberry___healthy": "Strawberry — healthy",
+    "Tomato___Bacterial_spot": "Tomato — Bacterial spot",
+    "Tomato___Early_blight": "Tomato — Early blight",
+    "Tomato___Late_blight": "Tomato — Late blight",
+    "Tomato___Leaf_Mold": "Tomato — Leaf Mold",
+    "Tomato___Septoria_leaf_spot": "Tomato — Septoria leaf spot",
+    "Tomato___Spider_mites Two-spotted_spider_mite": "Tomato — Spider mites Two-spotted spider mite",
+    "Tomato___Target_Spot": "Tomato — Target Spot",
+    "Tomato___Tomato_Yellow_Leaf_Curl_Virus": "Tomato — Tomato Yellow Leaf Curl Virus",
+    "Tomato___Tomato_mosaic_virus": "Tomato — Tomato mosaic virus",
+    "Tomato___healthy": "Tomato — healthy"
+  },
+  "confidence_threshold": 0.75,
+  "metadata": {
+    "Apple___Apple_scab": {
+      "scientific_name": "Venturia inaequalis",
+      "frac_code": "M04 (Phthalimide)",
+      "dosage": "2.5 g/L",
+      "spray_volume": "400 L/ha",
+      "rei_hours": 24,
+      "co_infection_risk": "Latent secondary fruit russeting"
+    },
+    "Apple___Black_rot": {
+      "scientific_name": "Botryosphaeria obtusa",
+      "frac_code": "M01 (Inorganic Copper)",
+      "dosage": "2.5 kg/ha",
+      "spray_volume": "500 L/ha",
+      "rei_hours": 24,
+      "co_infection_risk": "Canker wood dieback risk"
+    },
+    "Apple___Cedar_apple_rust": {
+      "scientific_name": "Gymnosporangium juniperi-virginianae",
+      "frac_code": "03 (DMI Triazole)",
+      "dosage": "0.6 mL/L",
+      "spray_volume": "400 L/ha",
+      "rei_hours": 12,
+      "co_infection_risk": "Foliar defoliation / yield reduction"
+    },
+    "Apple___healthy": {
+      "scientific_name": "Malus domestica",
+      "frac_code": "None",
+      "dosage": "None",
+      "spray_volume": "None",
+      "rei_hours": 0,
+      "co_infection_risk": "None (Clean Canopy)"
+    },
+    "Blueberry___healthy": {
+      "scientific_name": "Vaccinium corymbosum",
+      "frac_code": "None",
+      "dosage": "None",
+      "spray_volume": "None",
+      "rei_hours": 0,
+      "co_infection_risk": "None (Clean Canopy)"
+    },
+    "Cherry_(including_sour)___Powdery_mildew": {
+      "scientific_name": "Podosphaera clandestina",
+      "frac_code": "03 (DMI Triazole)",
+      "dosage": "0.5 mL/L",
+      "spray_volume": "350 L/ha",
+      "rei_hours": 14,
+      "co_infection_risk": "Terminal shoot curling"
+    },
+    "Cherry_(including_sour)___healthy": {
+      "scientific_name": "Prunus cerasus",
+      "frac_code": "None",
+      "dosage": "None",
+      "spray_volume": "None",
+      "rei_hours": 0,
+      "co_infection_risk": "None (Clean Canopy)"
+    },
+    "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot": {
+      "scientific_name": "Cercospora zeae-maydis",
+      "frac_code": "11+03 (QoI + DMI)",
+      "dosage": "1.0 L/ha",
+      "spray_volume": "150 L/ha",
+      "rei_hours": 12,
+      "co_infection_risk": "Stalk lodging vulnerability"
+    },
+    "Corn_(maize)___Common_rust_": {
+      "scientific_name": "Puccinia sorghi",
+      "frac_code": "11 (Strobilurin / QoI)",
+      "dosage": "0.8 L/ha",
+      "spray_volume": "120 L/ha",
+      "rei_hours": 4,
+      "co_infection_risk": "Canopy green leaf area loss"
+    },
+    "Corn_(maize)___Northern_Leaf_Blight": {
+      "scientific_name": "Exserohilum turcicum",
+      "frac_code": "03 (DMI Triazole)",
+      "dosage": "1.0 L/ha",
+      "spray_volume": "150 L/ha",
+      "rei_hours": 12,
+      "co_infection_risk": "Complete upper canopy blighting"
+    },
+    "Corn_(maize)___healthy": {
+      "scientific_name": "Zea mays",
+      "frac_code": "None",
+      "dosage": "None",
+      "spray_volume": "None",
+      "rei_hours": 0,
+      "co_infection_risk": "None (Clean Canopy)"
+    },
+    "Grape___Black_rot": {
+      "scientific_name": "Guignardia bidwellii",
+      "frac_code": "M05 (Chloronitrile)",
+      "dosage": "2.5 kg/ha",
+      "spray_volume": "300 L/ha",
+      "rei_hours": 48,
+      "co_infection_risk": "Berry mummification"
+    },
+    "Grape___Esca_(Black_Measles)": {
+      "scientific_name": "Phaeomoniella chlamydospora",
+      "frac_code": "Biological / Pruning Paste",
+      "dosage": "Direct Cut Application",
+      "spray_volume": "Manual",
+      "rei_hours": 0,
+      "co_infection_risk": "Sudden midsummer vine apoplexy"
+    },
+    "Grape___Leaf_blight_(Isariopsis_Leaf_Spot)": {
+      "scientific_name": "Pseudocercospora cladosporioides",
+      "frac_code": "M01 (Bordeaux Mixture)",
+      "dosage": "2.0 kg/ha",
+      "spray_volume": "300 L/ha",
+      "rei_hours": 24,
+      "co_infection_risk": "Post-harvest premature defoliation"
+    },
+    "Grape___healthy": {
+      "scientific_name": "Vitis vinifera",
+      "frac_code": "None",
+      "dosage": "None",
+      "spray_volume": "None",
+      "rei_hours": 0,
+      "co_infection_risk": "None (Clean Canopy)"
+    },
+    "Orange___Haunglongbing_(Citrus_greening)": {
+      "scientific_name": "Candidatus Liberibacter asiaticus",
+      "frac_code": "IRAC 4A (Vector suppression)",
+      "dosage": "Soil drench label",
+      "spray_volume": "Drip System",
+      "rei_hours": 12,
+      "co_infection_risk": "Severe root starvation & bitter fruit"
+    },
+    "Peach___Bacterial_spot": {
+      "scientific_name": "Xanthomonas arboricola pv. pruni",
+      "frac_code": "M01 (Fixed Copper)",
+      "dosage": "1.0 kg/ha",
+      "spray_volume": "400 L/ha",
+      "rei_hours": 24,
+      "co_infection_risk": "Shot-hole defoliation & fruit pitting"
+    },
+    "Peach___healthy": {
+      "scientific_name": "Prunus persica",
+      "frac_code": "None",
+      "dosage": "None",
+      "spray_volume": "None",
+      "rei_hours": 0,
+      "co_infection_risk": "None (Clean Canopy)"
+    },
+    "Pepper,_bell___Bacterial_spot": {
+      "scientific_name": "Xanthomonas campestris pv. vesicatoria",
+      "frac_code": "M01+M03 (Copper + Mancozeb)",
+      "dosage": "2.0 kg/ha",
+      "spray_volume": "250 L/ha",
+      "rei_hours": 24,
+      "co_infection_risk": "Fruit sunscald from canopy loss"
+    },
+    "Pepper,_bell___healthy": {
+      "scientific_name": "Capsicum annuum",
+      "frac_code": "None",
+      "dosage": "None",
+      "spray_volume": "None",
+      "rei_hours": 0,
+      "co_infection_risk": "None (Clean Canopy)"
+    },
+    "Potato___Early_blight": {
+      "scientific_name": "Alternaria solani",
+      "frac_code": "M05 (Chlorothalonil 720SC)",
+      "dosage": "2.0 L/ha",
+      "spray_volume": "200 L/ha",
+      "rei_hours": 12,
+      "co_infection_risk": "Secondary Alternaria alternata complex"
+    },
+    "Potato___Late_blight": {
+      "scientific_name": "Phytophthora infestans",
+      "frac_code": "40+M03 (Mandipropamid + Mancozeb)",
+      "dosage": "2.5 kg/ha",
+      "spray_volume": "250 L/ha",
+      "rei_hours": 48,
+      "co_infection_risk": "Catastrophic 72-hr tuber decay"
+    },
+    "Potato___healthy": {
+      "scientific_name": "Solanum tuberosum",
+      "frac_code": "None",
+      "dosage": "None",
+      "spray_volume": "None",
+      "rei_hours": 0,
+      "co_infection_risk": "None (Clean Canopy)"
+    },
+    "Raspberry___healthy": {
+      "scientific_name": "Rubus idaeus",
+      "frac_code": "None",
+      "dosage": "None",
+      "spray_volume": "None",
+      "rei_hours": 0,
+      "co_infection_risk": "None (Clean Canopy)"
+    },
+    "Soybean___healthy": {
+      "scientific_name": "Glycine max",
+      "frac_code": "None",
+      "dosage": "None",
+      "spray_volume": "None",
+      "rei_hours": 0,
+      "co_infection_risk": "None (Clean Canopy)"
+    },
+    "Squash___Powdery_mildew": {
+      "scientific_name": "Podosphaera xanthii",
+      "frac_code": "BM02 / Potassium Bicarbonate",
+      "dosage": "3.0 g/L",
+      "spray_volume": "200 L/ha",
+      "rei_hours": 4,
+      "co_infection_risk": "Accelerated vine senescence"
+    },
+    "Strawberry___Leaf_scorch": {
+      "scientific_name": "Diplocarpon earlianum",
+      "frac_code": "M04 (Captan 80WDG)",
+      "dosage": "2.0 kg/ha",
+      "spray_volume": "250 L/ha",
+      "rei_hours": 24,
+      "co_infection_risk": "Crown rot under high humidity"
+    },
+    "Strawberry___healthy": {
+      "scientific_name": "Fragaria × ananassa",
+      "frac_code": "None",
+      "dosage": "None",
+      "spray_volume": "None",
+      "rei_hours": 0,
+      "co_infection_risk": "None (Clean Canopy)"
+    },
+    "Tomato___Bacterial_spot": {
+      "scientific_name": "Xanthomonas spp.",
+      "frac_code": "M01+M03 (Copper + Mancozeb)",
+      "dosage": "2.0 L/ha",
+      "spray_volume": "250 L/ha",
+      "rei_hours": 24,
+      "co_infection_risk": "Bacterial canker & fruit scabbing"
+    },
+    "Tomato___Early_blight": {
+      "scientific_name": "Alternaria solani",
+      "frac_code": "M05 (Chlorothalonil 720SC)",
+      "dosage": "2.0 L/ha",
+      "spray_volume": "200 L/ha",
+      "rei_hours": 12,
+      "co_infection_risk": "Septoria co-infection risk"
+    },
+    "Tomato___Late_blight": {
+      "scientific_name": "Phytophthora infestans",
+      "frac_code": "40+03 (Revus Top)",
+      "dosage": "1.5 L/ha",
+      "spray_volume": "250 L/ha",
+      "rei_hours": 24,
+      "co_infection_risk": "Rapid whole-canopy necrosis"
+    },
+    "Tomato___Leaf_Mold": {
+      "scientific_name": "Passalora fulva",
+      "frac_code": "03 (Difenoconazole 250EC)",
+      "dosage": "0.5 mL/L",
+      "spray_volume": "200 L/ha",
+      "rei_hours": 12,
+      "co_infection_risk": "Greenhouse humidity blight"
+    },
+    "Tomato___Septoria_leaf_spot": {
+      "scientific_name": "Septoria lycopersici",
+      "frac_code": "M05 (Chlorothalonil 720SC)",
+      "dosage": "2.0 L/ha",
+      "spray_volume": "200 L/ha",
+      "rei_hours": 12,
+      "co_infection_risk": "Severe lower canopy leaf drop"
+    },
+    "Tomato___Spider_mites Two-spotted_spider_mite": {
+      "scientific_name": "Tetranychus urticae",
+      "frac_code": "IRAC 06 (Abamectin 18EC)",
+      "dosage": "0.5 mL/L",
+      "spray_volume": "200 L/ha",
+      "rei_hours": 12,
+      "co_infection_risk": "Canopy bronzing & leaf desiccation"
+    },
+    "Tomato___Target_Spot": {
+      "scientific_name": "Corynespora cassiicola",
+      "frac_code": "11+27 (Famoxadone + Cymoxanil)",
+      "dosage": "1.5 kg/ha",
+      "spray_volume": "200 L/ha",
+      "rei_hours": 12,
+      "co_infection_risk": "Stem cankers & fruit lesions"
+    },
+    "Tomato___Tomato_Yellow_Leaf_Curl_Virus": {
+      "scientific_name": "Tomato yellow leaf curl virus (TYLCV)",
+      "frac_code": "IRAC 23 (Spirotetramat 240SC)",
+      "dosage": "0.6 mL/L",
+      "spray_volume": "200 L/ha",
+      "rei_hours": 12,
+      "co_infection_risk": "Total blossom drop & plant stunting"
+    },
+    "Tomato___Tomato_mosaic_virus": {
+      "scientific_name": "Tomato mosaic virus (ToMV)",
+      "frac_code": "Non-chemical (20% Skim Milk wash)",
+      "dosage": "Tool Sanitization",
+      "spray_volume": "Manual",
+      "rei_hours": 0,
+      "co_infection_risk": "Systemic viral stunting"
+    },
+    "Tomato___healthy": {
+      "scientific_name": "Solanum lycopersicum",
+      "frac_code": "None",
+      "dosage": "None",
+      "spray_volume": "None",
+      "rei_hours": 0,
+      "co_infection_risk": "None (Clean Canopy)"
+    }
+  }
+}

@@ -1,0 +1,25 @@
+# Exclude Python/training files & artifacts from Vercel serverless & build uploads
+app/
+data/
+models/
+notebooks/
+results/
+src/
+__pycache__/
+.agent/
+.git/
+.venv/
+venv/
+*.py
+*.pyc
+*.docx
+*.db
+Dockerfile
+packages.txt
+requirements*.txt
+README.md
+agrivision_ai_project_prd.md
+test_comp.jpg
+.env
+.env.*
+!.env.example

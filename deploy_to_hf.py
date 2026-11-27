@@ -1,87 +1,84 @@
 """
-AgriVision AI — One-Click Hugging Face Spaces Deployer
-Deploy the entire precision agritech platform to Hugging Face Free Tier (2 vCPU, 16GB RAM) in under 60 seconds.
+AgriVision AI — One-Click Hugging Face Static Space Deployer
+Builds the React + Tailwind + ONNX Runtime Web app and uploads frontend/dist/ to a FREE Static Space.
 """
 import os
+import subprocess
 import sys
 from pathlib import Path
-from huggingface_hub import HfApi, login, get_token, whoami
+from huggingface_hub import HfApi, get_token
+
+
+SPACE_README = """---
+title: AgriVision AI - Precision Edge Diagnostics
+emoji: 🌱
+colorFrom: green
+colorTo: green
+sdk: static
+app_file: index.html
+pinned: false
+license: mit
+---
+
+# AgriVision AI — Edge Pathology Diagnostics & Pakistani Agricultural Market Engine
+
+Runs 100% client-side in your browser via **ONNX Runtime Web (WebAssembly)** with real **Grad-CAM lesion localization**, bilingual **English + Urdu** diagnostics, live webcam capture, and Pakistani agricultural market prescriptions.
+"""
+
 
 def deploy():
     print("=" * 65)
-    print("  🌱 AgriVision AI — Hugging Face Spaces Free Tier Deployment")
+    print("  🌱 AgriVision AI — Hugging Face Static Space Deployment (Free)")
     print("=" * 65)
 
-    # 1. Check or request Hugging Face Token
     token = get_token() or os.environ.get("HF_TOKEN")
     if not token:
-        print("\n🔑 Please enter your Hugging Face Access Token:")
-        print("   (Get it for free at: https://huggingface.co/settings/tokens with 'Write' permission)\n")
-        token = input("Enter HF Token (hf_...): ").strip()
-        if not token:
-            print("❌ Error: Hugging Face token is required to deploy.")
-            sys.exit(1)
-        login(token=token, add_to_git_credential=True)
+        print("❌ Error: HF_TOKEN environment variable or saved HF token required.")
+        sys.exit(1)
 
     api = HfApi(token=token)
-    try:
-        user_info = api.whoami()
-        username = user_info["name"]
-        print(f"\n✅ Authenticated as Hugging Face User: @{username}")
-    except Exception as e:
-        print(f"❌ Authentication failed: {e}")
-        sys.exit(1)
+    user_info = api.whoami()
+    username = user_info["name"]
+    print(f"\n✅ Authenticated as Hugging Face User: @{username}")
 
-    # 2. Configure Space Name
-    default_space = "agrivision-ai"
-    space_name = input(f"\nEnter Space Name (press Enter for default '{default_space}'): ").strip() or default_space
+    space_name = os.environ.get("HF_SPACE_NAME", "agrivision-ai")
     repo_id = f"{username}/{space_name}"
 
-    print(f"\n🚀 Creating / Verifying Hugging Face Space: '{repo_id}' (Streamlit SDK)...")
-    try:
-        api.create_repo(
-            repo_id=repo_id,
-            repo_type="space",
-            space_sdk="streamlit",
-            private=False,
-            exist_ok=True
-        )
-        print(f"✅ Space repository is ready: https://huggingface.co/spaces/{repo_id}")
-    except Exception as e:
-        print(f"⚠️ Notice creating repo: {e}")
-
-    # 3. Upload Project Files
     project_root = Path(__file__).resolve().parent
-    print(f"\n📦 Uploading application files from {project_root} to Hugging Face Space...")
-    print("   (Uploading ONNX neural models, SQLite database, UI assets, and app logic...)")
+    frontend_dir = project_root / "frontend"
+    dist_dir = frontend_dir / "dist"
 
-    ignore_patterns = [
-        "__pycache__/*",
-        "*.pyc",
-        "*.docx",
-        ".git/*",
-        ".env*",
-        "test_comp.jpg",
-        "deploy_to_hf.py"
-    ]
+    if not dist_dir.exists() or not (dist_dir / "index.html").exists():
+        print("\n🔨 Building frontend bundle...")
+        subprocess.run(["npm", "run", "build"], cwd=str(frontend_dir), check=True, shell=True)
 
-    try:
-        api.upload_folder(
-            folder_path=str(project_root),
-            repo_id=repo_id,
-            repo_type="space",
-            ignore_patterns=ignore_patterns
-        )
-        print("\n" + "=" * 65)
-        print("  🎉 DEPLOYMENT SUCCESSFUL!")
-        print("=" * 65)
-        print(f"\n🌐 Your app is now building and going live at:")
-        print(f"   👉 https://huggingface.co/spaces/{repo_id}")
-        print("\n⏳ Hugging Face will take ~1-2 minutes to install packages and start the container.")
-        print("   You can share this link with anyone worldwide!\n")
-    except Exception as e:
-        print(f"❌ Error during file upload: {e}")
-        sys.exit(1)
+    # Write Space README.md inside dist_dir for Hugging Face Static SDK
+    (dist_dir / "README.md").write_text(SPACE_README, encoding="utf-8")
+
+    print(f"\n🚀 Creating / Verifying Hugging Face Static Space: '{repo_id}'...")
+    api.create_repo(
+        repo_id=repo_id,
+        repo_type="space",
+        space_sdk="static",
+        private=False,
+        exist_ok=True,
+    )
+    print(f"✅ Space ready: https://huggingface.co/spaces/{repo_id}")
+
+    print(f"\n📦 Uploading static build + ONNX WASM model + sample leaves from {dist_dir}...")
+    api.upload_folder(
+        folder_path=str(dist_dir),
+        repo_id=repo_id,
+        repo_type="space",
+        commit_message="Deploy AgriVision AI (Browser ONNX + Exact Grad-CAM + PK Market)",
+    )
+
+    print("\n" + "=" * 65)
+    print("  🎉 DEPLOYMENT LIVE!")
+    print("=" * 65)
+    print(f"\n🌐 Space Page:     https://huggingface.co/spaces/{repo_id}")
+    print(f"🔗 Direct App URL: https://{username.lower()}-{space_name.lower()}.static.hf.space\n")
+
 
 if __name__ == "__main__":
     deploy()
