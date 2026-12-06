@@ -209,6 +209,21 @@ function parseBrandSpecs(brandObj = {}, protocol = {}) {
       ['actara', 80],
       ['calcium boron', 250],
       ['zinc', 250],
+      ['bumper', 250],
+      ['difenoconazole', 250],
+      ['propiconazole', 250],
+      ['chlorothalonil', 500],
+      ['metalaxyl', 500],
+      ['cymoxanil', 600],
+      ['thiophanate', 500],
+      ['copper oxychloride', 500],
+      ['carbendazim', 500],
+      ['abamectin', 200],
+      ['acetamiprid', 200],
+      ['imidacloprid', 250],
+      ['sulphur', 1000],
+      ['sona urea', 1],
+      ['sarsabz', 1000],
     ];
     for (const [needle, sz] of KNOWN_BRAND_PACKS) {
       if (bName.includes(needle)) {
@@ -263,7 +278,7 @@ export function formatQuantity(amount, unit) {
   return `${Math.round(amount)} ${unit}`;
 }
 
-export function estimateTreatmentPlan({ diagnosis, acres = 2, brandIndex = 0, sprayPasses = 1 }) {
+export function estimateTreatmentPlan({ diagnosis, acres = 2, brandIndex = 0, sprayPasses = null }) {
   const pm = diagnosis?.pakistan_market || {};
   const brands = pm.top_brands || [];
   const safeIdx = Math.min(Math.max(0, brandIndex), Math.max(0, brands.length - 1));
@@ -274,33 +289,62 @@ export function estimateTreatmentPlan({ diagnosis, acres = 2, brandIndex = 0, sp
     tank_20l: '25 ml فی ڈولکی',
   };
 
+  const diseaseRatePct = Number(diagnosis?.compromised_pct ?? diagnosis?.lesion_metrics?.disease_rate_pct ?? 0);
   const protocol = getSprayProtocol(diagnosis);
-  const specs = parseBrandSpecs(selectedBrand, protocol);
-  const effectivePasses = protocol.mode === 'foliar' ? Math.max(1, sprayPasses) : 1;
-
-  const tanksPerPass = Math.round(acres * protocol.tanksPerAcre);
-  const totalTanks = tanksPerPass * effectivePasses;
-  const totalWaterLiters = totalTanks * 20;
-
-  // Quantity of active product needed across acres & spray passes
-  const qtyMin = specs.dosePerAcreMin * acres * effectivePasses;
-  const qtyMax = specs.dosePerAcreMax * acres * effectivePasses;
-
-  // Packs farmer needs to purchase from dealer (ceil of max dosage / retail pack size)
-  let packsNeeded = Math.max(1, Math.ceil(qtyMax / specs.packSize));
-  if (specs.unit === 'bag') {
-    packsNeeded = Math.max(1, Math.ceil(qtyMax));
+  if (!diagnosis?.is_healthy && diseaseRatePct >= 25 && protocol.mode === 'foliar') {
+    protocol.recommendedPasses = 2;
   }
 
-  // Dealer purchase cost (for whole packs required)
+  const specs = parseBrandSpecs(selectedBrand, protocol);
+  const requestedPasses = sprayPasses == null ? protocol.recommendedPasses : sprayPasses;
+  const effectivePasses = protocol.mode === 'foliar' ? Math.max(1, requestedPasses) : 1;
+
+  // Severity interpolation factor [0..1] derived from actual image disease rate
+  const severityFactor = diagnosis?.is_healthy
+    ? 0.5
+    : Math.min(1, Math.max(0, diseaseRatePct / 50));
+
+  const exactDosePerAcre =
+    specs.dosePerAcreMin + (specs.dosePerAcreMax - specs.dosePerAcreMin) * severityFactor;
+
+  // Exact water & 20L tanks (supports fractional acres from satellite polygon measurement)
+  const exactWaterPerPassL = Math.round(acres * protocol.waterPerAcreL);
+  const totalWaterLiters = exactWaterPerPassL * effectivePasses;
+  const tanksPerPass = protocol.tanksPerAcre > 0 ? Math.max(1, Math.ceil(exactWaterPerPassL / 20)) : 0;
+  const totalTanks = tanksPerPass * effectivePasses;
+
+  // Exact medicine quantity needed across acres & spray passes
+  const qtyMin = specs.dosePerAcreMin * acres * effectivePasses;
+  const qtyMax = specs.dosePerAcreMax * acres * effectivePasses;
+  const exactQty = exactDosePerAcre * acres * effectivePasses;
+  const exactPerTank = totalTanks > 0 ? exactQty / totalTanks : exactQty;
+
+  // Packs farmer needs to purchase from dealer (ceil of exact dosage / retail pack size)
+  let packsNeeded = Math.max(1, Math.ceil(exactQty / specs.packSize));
+  if (specs.unit === 'bag') {
+    packsNeeded = Math.max(1, Math.ceil(exactQty));
+  }
+  const purchasedTotalQty = packsNeeded * specs.packSize;
+  const leftoverQty = Math.max(0, purchasedTotalQty - exactQty);
+
+  // Market price & exact PKR expense
+  const exactPackPrice = Math.round((specs.priceMin + specs.priceMax) / 2);
   const dealerCostMin = Math.round(packsNeeded * specs.priceMin);
   const dealerCostMax = Math.round(packsNeeded * specs.priceMax);
+  const exactDealerCost = Math.round(packsNeeded * exactPackPrice);
 
-  // Proportional field consumption value (useful when 1 pack covers multiple acres, e.g., 50kg Potash bag)
+  // Proportional field consumption value
   const usedRatioMin = qtyMin / specs.packSize;
   const usedRatioMax = qtyMax / specs.packSize;
+  const usedRatioExact = exactQty / specs.packSize;
   const fieldCostMin = Math.round(usedRatioMin * specs.priceMin);
   const fieldCostMax = Math.round(usedRatioMax * specs.priceMax);
+  const exactFieldCost = Math.round(usedRatioExact * exactPackPrice);
+
+  // Standard Pakistani knapsack spray labor estimate (~Rs. 350/acre/pass for foliar spray)
+  const laborRatePerAcre = protocol.mode === 'foliar' ? 350 : 0;
+  const exactLaborCost = Math.round(acres * effectivePasses * laborRatePerAcre);
+  const exactTotalExpense = exactDealerCost + exactLaborCost;
 
   const isHealthy = Boolean(diagnosis?.is_healthy);
   const conf = diagnosis?.confidence ?? 0;
@@ -316,21 +360,33 @@ export function estimateTreatmentPlan({ diagnosis, acres = 2, brandIndex = 0, sp
     selectedBrandIndex: safeIdx,
     protocol,
     specs,
+    diseaseRatePct,
+    severityFactor,
     effectivePasses,
     tanksPerPass,
     totalTanks,
     totalWaterLiters,
     qtyMin,
     qtyMax,
+    exactQty,
+    exactQtyDisplay: formatQuantity(exactQty, specs.unit),
+    exactPerTankDisplay: formatQuantity(exactPerTank, specs.unit),
+    leftoverDisplay: leftoverQty > 0 ? formatQuantity(leftoverQty, specs.unit) : '0',
     qtyDisplay: formatQtyRange,
     packSizeDisplay: formatQuantity(specs.packSize, specs.unit),
     packsNeeded,
+    exactPackPrice,
     dealerCostMin,
     dealerCostMax,
+    exactDealerCost,
     fieldCostMin,
     fieldCostMax,
-    perAcreFieldMin: Math.round(fieldCostMin / Math.max(0.5, acres)),
-    perAcreFieldMax: Math.round(fieldCostMax / Math.max(0.5, acres)),
+    exactFieldCost,
+    exactLaborCost,
+    exactTotalExpense,
+    perAcreFieldMin: Math.round(fieldCostMin / Math.max(0.1, acres)),
+    perAcreFieldMax: Math.round(fieldCostMax / Math.max(0.1, acres)),
+    exactPerAcreCost: Math.round(exactFieldCost / Math.max(0.1, acres)),
     isHealthy,
     isConfident,
     recommendedActionCostZero: !isConfident || isHealthy,

@@ -13,7 +13,8 @@
         "dose_acre": "100 ml فی 100 لیٹر پانی",
         "tank_20l": "15 ml فی ڈولکی",
         "price_pkr": "Rs. 1,750",
-        "role": "سیب اسکیب کا حتمی سسٹمک علاج"
+        "role": "سیب اسکیب کا حتمی سسٹمک علاج",
+        "origin": "Multinational (Pakistan)"
       },
       {
         "brand": "Captan 50 WP (کیپٹان)",
@@ -22,7 +23,28 @@
         "dose_acre": "200 - 250 گرام فی 100 لیٹر پانی",
         "tank_20l": "40 گرام فی ڈولکی",
         "price_pkr": "Rs. 1,100",
-        "role": "پھول جھڑنے کے بعد کا حفاظتی سپرے"
+        "role": "پھول جھڑنے کے بعد کا حفاظتی سپرے",
+        "origin": "Pakistani Company"
+      },
+      {
+        "brand": "Four Brothers Difenoconazole 25% EC (ڈائفینوکونازول)",
+        "company": "Four Brothers Agri Services Pakistan (فور برادرز)",
+        "origin": "Pakistani Company",
+        "active": "Difenoconazole 25% EC",
+        "dose_acre": "100 ml فی 100 لیٹر پانی",
+        "tank_20l": "15 ml فی ڈولکی",
+        "price_pkr": "Rs. 1,250 (250 ml پیک)",
+        "role": "سیب کی خارش کا معیاری اور کم خرچ پاکستانی متبادل"
+      },
+      {
+        "brand": "Tara Captan 50 WP (تارہ کیپٹان)",
+        "company": "Tara Group Pakistan (تارہ گروپ)",
+        "origin": "Pakistani Company",
+        "active": "Captan 50% WP",
+        "dose_acre": "200 - 250 گرام فی 100 لیٹر پانی",
+        "tank_20l": "40 گرام فی ڈولکی",
+        "price_pkr": "Rs. 920 (500 گرام پیک)",
+        "role": "حفاظتی فنگس کش سپرے"
       }
     ],
     "desi_organic": [
@@ -45,7 +67,8 @@
         "dose_acre": "150 گرام فی 100 لیٹر پانی",
         "tank_20l": "30 گرام فی ڈولکی",
         "price_pkr": "Rs. 1,400 - 1,650",
-        "role": "کینکر اور اندرونی سڑاؤ روکنے والی دوا"
+        "role": "کینکر اور اندرونی سڑاؤ روکنے والی دوا",
+        "origin": "Pakistani Company"
       },
       {
         "brand": "Cuprocaffaro (نیلا تھوتھا / کاپر آکسی کلورائیڈ)",
@@ -54,7 +77,28 @@
         "dose_acre": "250 گرام فی 100 لیٹر پانی",
         "tank_20l": "50 گرام فی ڈولکی",
         "price_pkr": "Rs. 1,200",
-        "role": "کانٹیکٹ پروٹیکشن"
+        "role": "کانٹیکٹ پروٹیکشن",
+        "origin": "Multinational (Pakistan)"
+      },
+      {
+        "brand": "Evyol Thiophanate-Methyl 70% WP (تھائیوفینیٹ میتھائل)",
+        "company": "Evyol Group Pakistan (ایویول گروپ)",
+        "origin": "Pakistani Company",
+        "active": "Thiophanate-Methyl 70% WP",
+        "dose_acre": "150 گرام فی 100 لیٹر پانی",
+        "tank_20l": "30 گرام فی ڈولکی",
+        "price_pkr": "Rs. 1,150 (500 گرام پیک)",
+        "role": "پاکستانی کمپنی کا مؤثر کینکر اور کالا گلاؤ علاج"
+      },
+      {
+        "brand": "Four Brothers Copper Oxychloride 50% WP",
+        "company": "Four Brothers Agri Services Pakistan (فور برادرز)",
+        "origin": "Pakistani Company",
+        "active": "Copper Oxychloride 50% WP",
+        "dose_acre": "250 گرام فی 100 لیٹر پانی",
+        "tank_20l": "50 گرام فی ڈولکی",
+        "price_pkr": "Rs. 980 (500 گرام پیک)",
+        "role": "شاخوں اور پتوں کا حفاظتی کاپر سپرے"
       }
     ],
     "desi_organic": [
@@ -77,7 +121,18 @@
         "dose_acre": "50 - 60 گرام فی 100 لیٹر پانی",
         "tank_20l": "12 گرام فی ڈولکی",
         "price_pkr": "Rs. 1,600",
-        "role": "کنگی کے لیے خاص سسٹمک دوا"
+        "role": "کنگی کے لیے خاص سسٹمک دوا",
+        "origin": "Multinational (Pakistan)"
+      },
+      {
+        "brand": "Tara Propiconazole 25% EC (پروپیکونازول)",
+        "company": "Tara Group Pakistan (تارہ گروپ)",
+        "origin": "Pakistani Company",
+        "active": "Propiconazole 25% EC",
+        "dose_acre": "100 ml فی 100 لیٹر پانی",
+        "tank_20l": "15 ml فی ڈولکی",
+        "price_pkr": "Rs. 1,180 (250 ml پیک)",
+        "role": "کنگی کے خلاف پاکستانی سسٹمک دوا"
       }
     ],
     "desi_organic": [
@@ -99,7 +154,18 @@
         "dose_acre": "250 ml فی 100 لیٹر پانی",
         "tank_20l": "50 ml فی ڈولکی",
         "price_pkr": "Rs. 1,100",
-        "role": "سیب کا دانہ مضبوط اور پھٹنے سے بچانے والا ٹانک"
+        "role": "سیب کا دانہ مضبوط اور پھٹنے سے بچانے والا ٹانک",
+        "origin": "Pakistani Company"
+      },
+      {
+        "brand": "Sarsabz Zinc + Boron Foliar (سرسَبز)",
+        "company": "Fatima Fertilizer / Sarsabz (فاطمہ فرٹیلائزر)",
+        "origin": "Pakistani Company",
+        "active": "Chelated Zinc + Boron",
+        "dose_acre": "250 ml فی 100 لیٹر پانی",
+        "tank_20l": "40 ml فی ڈولکی",
+        "price_pkr": "Rs. 950 (250 ml پیک)",
+        "role": "پھل کی مضبوطی اور چمک کے لیے پاکستانی ٹانک"
       }
     ],
     "desi_organic": [
@@ -121,7 +187,8 @@
         "dose_acre": "1 سے 2 کلو فی ایکڑ سپرے",
         "tank_20l": "80 - 100 گرام فی ڈولکی",
         "price_pkr": "Rs. 1,200 - 1,500",
-        "role": "پودے کی قوت اور پیداوار بڑھانے والی کھاد"
+        "role": "پودے کی قوت اور پیداوار بڑھانے والی کھاد",
+        "origin": "Pakistani Company"
       }
     ],
     "desi_organic": [
@@ -144,7 +211,8 @@
         "dose_acre": "1 کلو گرام فی 100 لیٹر پانی",
         "tank_20l": "50 گرام فی ڈولکی",
         "price_pkr": "Rs. 1,000",
-        "role": "سلفر سپرے"
+        "role": "سلفر سپرے",
+        "origin": "Multinational (Pakistan)"
       },
       {
         "brand": "Topas 100 EC (ٹوپاس)",
@@ -153,7 +221,18 @@
         "dose_acre": "100 ml فی 100 لیٹر پانی",
         "tank_20l": "12 ml فی ڈولکی",
         "price_pkr": "Rs. 1,450",
-        "role": "سسٹمک علاج"
+        "role": "سسٹمک علاج",
+        "origin": "Multinational (Pakistan)"
+      },
+      {
+        "brand": "Evyol Sulphur 80% WDG (سلفر پاؤڈر)",
+        "company": "Evyol Group Pakistan (ایویول گروپ)",
+        "origin": "Pakistani Company",
+        "active": "Sulphur 80% WDG",
+        "dose_acre": "1 کلو گرام فی 100 لیٹر پانی",
+        "tank_20l": "50 گرام فی ڈولکی",
+        "price_pkr": "Rs. 780 (1 کلو پیک)",
+        "role": "سفید پھپھوندی کا سستا اور فوری پاکستانی حل"
       }
     ],
     "desi_organic": [
@@ -175,7 +254,8 @@
         "dose_acre": "1 سے 2 کلو فی ایکڑ سپرے",
         "tank_20l": "80 - 100 گرام فی ڈولکی",
         "price_pkr": "Rs. 1,200 - 1,500",
-        "role": "پودے کی قوت اور پیداوار بڑھانے والی کھاد"
+        "role": "پودے کی قوت اور پیداوار بڑھانے والی کھاد",
+        "origin": "Pakistani Company"
       }
     ],
     "desi_organic": [
@@ -198,7 +278,18 @@
         "dose_acre": "100 ml فی ایکڑ",
         "tank_20l": "10 ml فی ڈولکی",
         "price_pkr": "Rs. 2,900",
-        "role": "جدید ترین کیمسٹری"
+        "role": "جدید ترین کیمسٹری",
+        "origin": "Pakistani Company"
+      },
+      {
+        "brand": "Four Brothers Bumper (بمپر / ایزوکسی + ڈائفینو)",
+        "company": "Four Brothers Agri Services Pakistan (فور برادرز)",
+        "origin": "Pakistani Company",
+        "active": "Azoxystrobin 20% + Difenoconazole 12.5% SC",
+        "dose_acre": "200 ml فی ایکڑ",
+        "tank_20l": "40 ml فی ڈولکی",
+        "price_pkr": "Rs. 1,850 (250 ml پیک)",
+        "role": "مکئی کے سرمئی دھبوں کا ڈبل ایکشن پاکستانی حل"
       }
     ],
     "desi_organic": [
@@ -220,7 +311,8 @@
         "dose_acre": "100 - 125 ml فی ایکڑ",
         "tank_20l": "12 - 15 ml فی ڈولکی",
         "price_pkr": "Rs. 1,600 - 1,850",
-        "role": "کنگی (Rust) کا دنیا کا مشہور ترین توڑ"
+        "role": "کنگی (Rust) کا دنیا کا مشہور ترین توڑ",
+        "origin": "Multinational (Pakistan)"
       },
       {
         "brand": "Nativo 75 WG (نیٹیوو)",
@@ -229,7 +321,28 @@
         "dose_acre": "65 گرام فی ایکڑ",
         "tank_20l": "10 گرام فی ڈولکی",
         "price_pkr": "Rs. 1,800 - 2,100",
-        "role": "ڈبل ایکشن کنگی کش اور ہرا بھرا اثر"
+        "role": "ڈبل ایکشن کنگی کش اور ہرا بھرا اثر",
+        "origin": "Multinational (Pakistan)"
+      },
+      {
+        "brand": "Tara Propiconazole 25% EC (تارہ پروپیکونازول)",
+        "company": "Tara Group Pakistan (تارہ گروپ)",
+        "origin": "Pakistani Company",
+        "active": "Propiconazole 25% EC",
+        "dose_acre": "125 ml فی ایکڑ",
+        "tank_20l": "25 ml فی ڈولکی",
+        "price_pkr": "Rs. 1,180 (250 ml پیک)",
+        "role": "مکئی کی کنگی کا کم خرچ پاکستانی سسٹمک علاج"
+      },
+      {
+        "brand": "Sayban Tebuconazole + Trifloxystrobin (سائبان)",
+        "company": "Auriga / Sayban Group Pakistan (اوریگا / سائبان)",
+        "origin": "Pakistani Company",
+        "active": "Tebuconazole + Trifloxystrobin",
+        "dose_acre": "65 - 75 گرام فی ایکڑ",
+        "tank_20l": "12 - 15 گرام فی ڈولکی",
+        "price_pkr": "Rs. 1,450 (150 گرام پیک)",
+        "role": "مقامی ڈبل ایکشن کنگی کش دوا"
       }
     ],
     "desi_organic": [
@@ -252,7 +365,8 @@
         "dose_acre": "200 ml فی ایکڑ",
         "tank_20l": "20 ml فی ڈولکی",
         "price_pkr": "Rs. 2,500 - 2,900",
-        "role": "مکئی کے بلائٹ کا انتہائی پائیدار علاج"
+        "role": "مکئی کے بلائٹ کا انتہائی پائیدار علاج",
+        "origin": "Multinational (Pakistan)"
       },
       {
         "brand": "Cabrio Top (کبریو ٹاپ)",
@@ -261,7 +375,18 @@
         "dose_acre": "600 گرام فی ایکڑ",
         "tank_20l": "60 گرام فی ڈولکی",
         "price_pkr": "Rs. 2,300",
-        "role": "بلائٹ کا مکمل خاتمہ"
+        "role": "بلائٹ کا مکمل خاتمہ",
+        "origin": "Pakistani Company"
+      },
+      {
+        "brand": "Four Brothers Bumper (بمپر)",
+        "company": "Four Brothers Agri Services Pakistan (فور برادرز)",
+        "origin": "Pakistani Company",
+        "active": "Azoxystrobin + Difenoconazole",
+        "dose_acre": "200 ml فی ایکڑ",
+        "tank_20l": "40 ml فی ڈولکی",
+        "price_pkr": "Rs. 1,850 (250 ml پیک)",
+        "role": "مکئی کے جھلساؤ کا معیاری پاکستانی علاج"
       }
     ],
     "desi_organic": [
@@ -283,7 +408,18 @@
         "dose_acre": "1 بوری فی ایکڑ بوقتِ پانی",
         "tank_20l": "کھاد فلڈ کریں",
         "price_pkr": "Rs. 4,800 فی بوری",
-        "role": "مکئی کی قد آوری اور چھلی کی بھرائی"
+        "role": "مکئی کی قد آوری اور چھلی کی بھرائی",
+        "origin": "Pakistani Company"
+      },
+      {
+        "brand": "Sona Urea + Zinc (سونا یوریا)",
+        "company": "FFC (فوجی فرٹیلائزر کمپنی)",
+        "origin": "Pakistani Company",
+        "active": "Nitrogen 46% + Zinc",
+        "dose_acre": "1 بوری فی ایکڑ بوقتِ پانی",
+        "tank_20l": "کھاد فلڈ کریں",
+        "price_pkr": "Rs. 4,650 فی بوری",
+        "role": "پاکستان کی سب سے زیادہ استعمال ہونے والی کھاد"
       }
     ],
     "desi_organic": [
@@ -305,7 +441,8 @@
         "dose_acre": "250 گرام فی 100 لیٹر پانی",
         "tank_20l": "50 گرام فی ڈولکی",
         "price_pkr": "Rs. 2,300",
-        "role": "انگور کی فنگس کا اعلیٰ ترین علاج"
+        "role": "انگور کی فنگس کا اعلیٰ ترین علاج",
+        "origin": "Pakistani Company"
       },
       {
         "brand": "Antracol 70 WP (اینٹراکول)",
@@ -314,7 +451,18 @@
         "dose_acre": "200 گرام فی 100 لیٹر پانی",
         "tank_20l": "40 گرام فی ڈولکی",
         "price_pkr": "Rs. 1,300",
-        "role": "حفاظتی سپرے"
+        "role": "حفاظتی سپرے",
+        "origin": "Multinational (Pakistan)"
+      },
+      {
+        "brand": "Evyol Mancozeb 80% WP (مینکوزیب)",
+        "company": "Evyol Group Pakistan (ایویول گروپ)",
+        "origin": "Pakistani Company",
+        "active": "Mancozeb 80% WP",
+        "dose_acre": "600 گرام فی ایکڑ",
+        "tank_20l": "100 گرام فی ڈولکی",
+        "price_pkr": "Rs. 1,150 (1 کلو پیک)",
+        "role": "انگور کے کالے سڑاؤ کا مقامی حفاظتی سپرے"
       }
     ],
     "desi_organic": [
@@ -337,7 +485,8 @@
         "dose_acre": "کٹائی کے بعد تنوں پر برش سے لگائیں",
         "tank_20l": "براہِ راست لیپ",
         "price_pkr": "Rs. 400 - 600",
-        "role": "شاخوں کے کٹے ہوئے منہ بند کرنا"
+        "role": "شاخوں کے کٹے ہوئے منہ بند کرنا",
+        "origin": "Pakistani Company"
       }
     ],
     "desi_organic": [
@@ -359,7 +508,18 @@
         "dose_acre": "250 ml فی 100 لیٹر پانی",
         "tank_20l": "40 ml فی ڈولکی",
         "price_pkr": "Rs. 1,950",
-        "role": "پھپھوندی کش"
+        "role": "پھپھوندی کش",
+        "origin": "Multinational (Pakistan)"
+      },
+      {
+        "brand": "Four Brothers Copper Oxychloride 50% WP",
+        "company": "Four Brothers Agri Services Pakistan (فور برادرز)",
+        "origin": "Pakistani Company",
+        "active": "Copper Oxychloride 50% WP",
+        "dose_acre": "500 گرام فی ایکڑ",
+        "tank_20l": "80 گرام فی ڈولکی",
+        "price_pkr": "Rs. 980 (500 گرام پیک)",
+        "role": "انگور کے پتوں کے جھلساؤ کا پاکستانی کاپر حل"
       }
     ],
     "desi_organic": [
@@ -381,7 +541,8 @@
         "dose_acre": "1 کلو گرام فی ایکڑ فلڈ",
         "tank_20l": "زمین میں فلڈ",
         "price_pkr": "Rs. 1,400",
-        "role": "جڑوں کی نشوونما اور مٹھاس میں اضافہ"
+        "role": "جڑوں کی نشوونما اور مٹھاس میں اضافہ",
+        "origin": "Pakistani Company"
       }
     ],
     "desi_organic": [
@@ -403,7 +564,8 @@
         "dose_acre": "250 ml فی 100 لیٹر پانی",
         "tank_20l": "40 ml فی ڈولکی",
         "price_pkr": "Rs. 1,750",
-        "role": "سٹرس سائلا (Citrus Psyllid کیڑا جو یہ بیماری پھیلاتا ہے) کا صفایا"
+        "role": "سٹرس سائلا (Citrus Psyllid کیڑا جو یہ بیماری پھیلاتا ہے) کا صفایا",
+        "origin": "Multinational (Pakistan)"
       },
       {
         "brand": "Actara 25 WG (ایکٹارا)",
@@ -412,7 +574,18 @@
         "dose_acre": "24 - 40 گرام فی ایکڑ",
         "tank_20l": "5 گرام فی ڈولکی",
         "price_pkr": "Rs. 850 - 1,050",
-        "role": "سائلا اور رس چوسنے والے کیڑوں کی روک تھام"
+        "role": "سائلا اور رس چوسنے والے کیڑوں کی روک تھام",
+        "origin": "Multinational (Pakistan)"
+      },
+      {
+        "brand": "Tara Imidacloprid 20% SL (امیڈاکلوپرڈ)",
+        "company": "Tara Group Pakistan (تارہ گروپ)",
+        "origin": "Pakistani Company",
+        "active": "Imidacloprid 20% SL",
+        "dose_acre": "250 ml فی ایکڑ",
+        "tank_20l": "40 ml فی ڈولکی",
+        "price_pkr": "Rs. 1,050 (250 ml پیک)",
+        "role": "سائرس سائیلا کے کنٹرول کے لیے پاکستانی دوا"
       }
     ],
     "desi_organic": [
@@ -436,7 +609,8 @@
         "dose_acre": "300 گرام فی 100 لیٹر پانی",
         "tank_20l": "40 گرام فی ڈولکی",
         "price_pkr": "Rs. 1,900",
-        "role": "کاپر بیکٹیریا کش"
+        "role": "کاپر بیکٹیریا کش",
+        "origin": "Multinational (Pakistan)"
       },
       {
         "brand": "Topsin-M 70 WP (ٹاپسن ایم)",
@@ -445,7 +619,18 @@
         "dose_acre": "150 گرام فی 100 لیٹر پانی",
         "tank_20l": "25 گرام فی ڈولکی",
         "price_pkr": "Rs. 1,400",
-        "role": "گوند اور زخم مندمل کرنے والا فنگس کش"
+        "role": "گوند اور زخم مندمل کرنے والا فنگس کش",
+        "origin": "Pakistani Company"
+      },
+      {
+        "brand": "Sohni Dharti Copper + Kasugamycin",
+        "company": "Sohni Dharti International (سوہنی دھرتی)",
+        "origin": "Pakistani Company",
+        "active": "Copper Oxychloride + Kasugamycin",
+        "dose_acre": "400 گرام فی ایکڑ",
+        "tank_20l": "50 گرام فی ڈولکی",
+        "price_pkr": "Rs. 1,100 (500 گرام پیک)",
+        "role": "آڑو کے بیکٹیریل دھبوں کا پاکستانی حل"
       }
     ],
     "desi_organic": [
@@ -467,7 +652,8 @@
         "dose_acre": "1 سے 2 کلو فی ایکڑ سپرے",
         "tank_20l": "80 - 100 گرام فی ڈولکی",
         "price_pkr": "Rs. 1,200 - 1,500",
-        "role": "پودے کی قوت اور پیداوار بڑھانے والی کھاد"
+        "role": "پودے کی قوت اور پیداوار بڑھانے والی کھاد",
+        "origin": "Pakistani Company"
       }
     ],
     "desi_organic": [
@@ -490,7 +676,8 @@
         "dose_acre": "400 گرام فی ایکڑ",
         "tank_20l": "40 گرام فی ڈولکی",
         "price_pkr": "Rs. 1,900",
-        "role": "اعلیٰ کوالٹی کاپر بیکٹیریا کش"
+        "role": "اعلیٰ کوالٹی کاپر بیکٹیریا کش",
+        "origin": "Multinational (Pakistan)"
       },
       {
         "brand": "Kasumin 2L (کاسومین)",
@@ -499,7 +686,18 @@
         "dose_acre": "400 ml فی ایکڑ",
         "tank_20l": "40 ml فی ڈولکی",
         "price_pkr": "Rs. 1,600",
-        "role": "اینٹی بائیوٹک تحفظ"
+        "role": "اینٹی بائیوٹک تحفظ",
+        "origin": "Pakistani Company"
+      },
+      {
+        "brand": "Four Brothers Copper Oxychloride + Mancozeb",
+        "company": "Four Brothers Agri Services Pakistan (فور برادرز)",
+        "origin": "Pakistani Company",
+        "active": "Copper Oxychloride + Mancozeb",
+        "dose_acre": "500 گرام فی ایکڑ",
+        "tank_20l": "80 گرام فی ڈولکی",
+        "price_pkr": "Rs. 1,050 (500 گرام پیک)",
+        "role": "شملہ مرچ کے بیکٹیریل داغوں کا مقامی علاج"
       }
     ],
     "desi_organic": [
@@ -522,7 +720,8 @@
         "dose_acre": "1 سے 2 کلو فی ایکڑ سپرے",
         "tank_20l": "100 گرام فی ڈولکی",
         "price_pkr": "Rs. 1,600 (2 کلو)",
-        "role": "مرچ کا سائز اور چمک بڑھانے والا فولیر"
+        "role": "مرچ کا سائز اور چمک بڑھانے والا فولیر",
+        "origin": "Pakistani Company"
       }
     ],
     "desi_organic": [
@@ -544,7 +743,8 @@
         "dose_acre": "100 - 125 ml فی ایکڑ",
         "tank_20l": "15 ml فی ڈولکی",
         "price_pkr": "Rs. 1,750",
-        "role": "نمبر 1 سسٹمک علاج"
+        "role": "نمبر 1 سسٹمک علاج",
+        "origin": "Multinational (Pakistan)"
       },
       {
         "brand": "Antracol 70 WP (اینٹراکول)",
@@ -553,7 +753,28 @@
         "dose_acre": "500 گرام فی ایکڑ",
         "tank_20l": "60 گرام فی ڈولکی",
         "price_pkr": "Rs. 1,300",
-        "role": "حفاظتی پلس زنک کی فراہمی"
+        "role": "حفاظتی پلس زنک کی فراہمی",
+        "origin": "Multinational (Pakistan)"
+      },
+      {
+        "brand": "Tara Chlorothalonil 75% WP (کلوروتھیلونل)",
+        "company": "Tara Group Pakistan (تارہ گروپ)",
+        "origin": "Pakistani Company",
+        "active": "Chlorothalonil 75% WP",
+        "dose_acre": "400 - 500 گرام فی ایکڑ",
+        "tank_20l": "80 - 100 گرام فی ڈولکی",
+        "price_pkr": "Rs. 1,150 (500 گرام پیک)",
+        "role": "آلو کے اگیتے جھلساؤ کا کم خرچ پاکستانی متبادل"
+      },
+      {
+        "brand": "Four Brothers Mancozeb 80% WP (مینکوزیب)",
+        "company": "Four Brothers Agri Services Pakistan (فور برادرز)",
+        "origin": "Pakistani Company",
+        "active": "Mancozeb 80% WP",
+        "dose_acre": "800 گرام فی ایکڑ",
+        "tank_20l": "150 گرام فی ڈولکی",
+        "price_pkr": "Rs. 1,120 (1 کلو پیک)",
+        "role": "آلو کی فصل کے لیے عام دستیاب پاکستانی فنگس کش"
       }
     ],
     "desi_organic": [
@@ -576,7 +797,8 @@
         "dose_acre": "200 ml فی ایکڑ",
         "tank_20l": "20 ml فی ڈولکی",
         "price_pkr": "Rs. 2,250",
-        "role": "پچھیتے جھلسائو کا فوری بریکر"
+        "role": "پچھیتے جھلسائو کا فوری بریکر",
+        "origin": "Multinational (Pakistan)"
       },
       {
         "brand": "Melody Duo 66.8 WP (میلوڈی ڈیو)",
@@ -585,7 +807,8 @@
         "dose_acre": "600 گرام فی ایکڑ",
         "tank_20l": "70 گرام فی ڈولکی",
         "price_pkr": "Rs. 1,950",
-        "role": "سسٹمک پلس لوکل پینیٹرنٹ"
+        "role": "سسٹمک پلس لوکل پینیٹرنٹ",
+        "origin": "Multinational (Pakistan)"
       },
       {
         "brand": "Acrobat MZ (ایکروبیٹ)",
@@ -594,7 +817,28 @@
         "dose_acre": "800 گرام فی ایکڑ",
         "tank_20l": "100 گرام فی ڈولکی",
         "price_pkr": "Rs. 1,700",
-        "role": "کامیاب اور آزمودہ علاج"
+        "role": "کامیاب اور آزمودہ علاج",
+        "origin": "Pakistani Company"
+      },
+      {
+        "brand": "Evyol Metalaxyl + Mancozeb 72% WP (ایویول)",
+        "company": "Evyol Group Pakistan (ایویول گروپ)",
+        "origin": "Pakistani Company",
+        "active": "Metalaxyl 8% + Mancozeb 64% WP",
+        "dose_acre": "500 گرام فی ایکڑ",
+        "tank_20l": "80 - 100 گرام فی ڈولکی",
+        "price_pkr": "Rs. 1,350 (500 گرام پیک)",
+        "role": "پچھیتے جھلساؤ کا پاکستانی سسٹمک + کانٹیکٹ علاج"
+      },
+      {
+        "brand": "Sohni Dharti Cymoxanil + Mancozeb",
+        "company": "Sohni Dharti International (سوہنی دھرتی)",
+        "origin": "Pakistani Company",
+        "active": "Cymoxanil 8% + Mancozeb 64% WP",
+        "dose_acre": "600 گرام فی ایکڑ",
+        "tank_20l": "100 گرام فی ڈولکی",
+        "price_pkr": "Rs. 1,280 (600 گرام پیک)",
+        "role": "بارش یا دھند کے بعد آلو کا فوری بچاؤ"
       }
     ],
     "desi_organic": [
@@ -617,7 +861,18 @@
         "dose_acre": "25 کلو گرام فی ایکڑ فلڈ یا 2 کلو فی ایکڑ فولیر",
         "tank_20l": "100 گرام فی ڈولکی",
         "price_pkr": "Rs. 12,000 (50 کلو بوری)",
-        "role": "آلو کا سائز موٹا اور وزنی بنانے والی کھاد"
+        "role": "آلو کا سائز موٹا اور وزنی بنانے والی کھاد",
+        "origin": "Pakistani Company"
+      },
+      {
+        "brand": "Sarsabz Potash + NPK Foliar (سرسَبز پوٹاش)",
+        "company": "Fatima Fertilizer / Sarsabz (فاطمہ فرٹیلائزر)",
+        "origin": "Pakistani Company",
+        "active": "Potassium + Balanced NPK",
+        "dose_acre": "1 کلو فی ایکڑ سپرے",
+        "tank_20l": "150 گرام فی ڈولکی",
+        "price_pkr": "Rs. 1,250 (1 کلو پیک)",
+        "role": "آلو کے دانے کا سائز اور وزن بڑھانے کے لیے"
       }
     ],
     "desi_organic": [
@@ -639,7 +894,8 @@
         "dose_acre": "1 سے 2 کلو فی ایکڑ سپرے",
         "tank_20l": "80 - 100 گرام فی ڈولکی",
         "price_pkr": "Rs. 1,200 - 1,500",
-        "role": "پودے کی قوت اور پیداوار بڑھانے والی کھاد"
+        "role": "پودے کی قوت اور پیداوار بڑھانے والی کھاد",
+        "origin": "Pakistani Company"
       }
     ],
     "desi_organic": [
@@ -662,7 +918,8 @@
         "dose_acre": "1 سے 2 کلو فی ایکڑ سپرے",
         "tank_20l": "80 - 100 گرام فی ڈولکی",
         "price_pkr": "Rs. 1,200 - 1,500",
-        "role": "پودے کی قوت اور پیداوار بڑھانے والی کھاد"
+        "role": "پودے کی قوت اور پیداوار بڑھانے والی کھاد",
+        "origin": "Pakistani Company"
       }
     ],
     "desi_organic": [
@@ -685,7 +942,8 @@
         "dose_acre": "1 کلو گرام فی ایکڑ",
         "tank_20l": "80 گرام فی ڈولکی",
         "price_pkr": "Rs. 950 - 1,200 (1 کلو)",
-        "role": "سفید پھپھوندی کا قدرتی اور موثر ترین توڑ"
+        "role": "سفید پھپھوندی کا قدرتی اور موثر ترین توڑ",
+        "origin": "Multinational (Pakistan)"
       },
       {
         "brand": "Topas 100 EC (ٹوپاس)",
@@ -694,7 +952,18 @@
         "dose_acre": "100 ml فی ایکڑ",
         "tank_20l": "12 ml فی ڈولکی",
         "price_pkr": "Rs. 1,450",
-        "role": "سسٹمک پھپھوندی کش"
+        "role": "سسٹمک پھپھوندی کش",
+        "origin": "Multinational (Pakistan)"
+      },
+      {
+        "brand": "Evyol Sulphur 80% WDG (گندھک)",
+        "company": "Evyol Group Pakistan (ایویول گروپ)",
+        "origin": "Pakistani Company",
+        "active": "Sulphur 80% WDG",
+        "dose_acre": "500 گرام فی ایکڑ",
+        "tank_20l": "80 گرام فی ڈولکی",
+        "price_pkr": "Rs. 780 (1 کلو پیک)",
+        "role": "کدو/توری کی سفید پھپھوندی کا سستا پاکستانی حل"
       }
     ],
     "desi_organic": [
@@ -717,7 +986,8 @@
         "dose_acre": "500 گرام فی ایکڑ",
         "tank_20l": "50 گرام فی ڈولکی",
         "price_pkr": "Rs. 1,650 - 1,900",
-        "role": "جڑوں اور پتوں دونوں طرف تیرنے والی کلاسک دوا"
+        "role": "جڑوں اور پتوں دونوں طرف تیرنے والی کلاسک دوا",
+        "origin": "Multinational (Pakistan)"
       },
       {
         "brand": "Score 250 EC (سکور)",
@@ -726,7 +996,18 @@
         "dose_acre": "100 ml فی ایکڑ",
         "tank_20l": "12 ml فی ڈولکی",
         "price_pkr": "Rs. 1,750",
-        "role": "سسٹمک پروٹیکشن"
+        "role": "سسٹمک پروٹیکشن",
+        "origin": "Multinational (Pakistan)"
+      },
+      {
+        "brand": "Auriga Carbendazim 50% WP (کاربنڈازم)",
+        "company": "Auriga Group Pakistan (اوریگا گروپ)",
+        "origin": "Pakistani Company",
+        "active": "Carbendazim 50% WP",
+        "dose_acre": "250 گرام فی ایکڑ",
+        "tank_20l": "40 گرام فی ڈولکی",
+        "price_pkr": "Rs. 900 (500 گرام پیک)",
+        "role": "اسٹرابیری کے پتوں کے جھلساؤ کا پاکستانی حل"
       }
     ],
     "desi_organic": [
@@ -749,7 +1030,8 @@
         "dose_acre": "1 کلو فی ایکڑ",
         "tank_20l": "50 گرام فی ڈولکی",
         "price_pkr": "Rs. 1,200",
-        "role": "سٹرابیری کا سائز، مٹھاس اور گہرا لال رنگ بنانے کے لیے"
+        "role": "سٹرابیری کا سائز، مٹھاس اور گہرا لال رنگ بنانے کے لیے",
+        "origin": "Pakistani Company"
       }
     ],
     "desi_organic": [
@@ -771,7 +1053,8 @@
         "dose_acre": "400 - 500 گرام فی ایکڑ",
         "tank_20l": "50 گرام فی 20 لیٹر ڈولکی",
         "price_pkr": "Rs. 1,800 - 2,100 (500 گرام)",
-        "role": "اعلیٰ معیار کا بیکٹیریا کش کاپر"
+        "role": "اعلیٰ معیار کا بیکٹیریا کش کاپر",
+        "origin": "Multinational (Pakistan)"
       },
       {
         "brand": "Kasumin 2L (کاسومین)",
@@ -780,7 +1063,18 @@
         "dose_acre": "400 ml فی ایکڑ",
         "tank_20l": "40 ml فی ڈولکی",
         "price_pkr": "Rs. 1,500 - 1,800",
-        "role": "خاص اینٹی بائیوٹک بیکٹیریا کش"
+        "role": "خاص اینٹی بائیوٹک بیکٹیریا کش",
+        "origin": "Pakistani Company"
+      },
+      {
+        "brand": "Four Brothers Copper Oxychloride 50% WP",
+        "company": "Four Brothers Agri Services Pakistan (فور برادرز)",
+        "origin": "Pakistani Company",
+        "active": "Copper Oxychloride 50% WP",
+        "dose_acre": "500 گرام فی ایکڑ",
+        "tank_20l": "80 گرام فی ڈولکی",
+        "price_pkr": "Rs. 980 (500 گرام پیک)",
+        "role": "ٹماٹر کے بیکٹیریل داغوں کا پاکستانی کاپر حل"
       }
     ],
     "desi_organic": [
@@ -803,7 +1097,8 @@
         "dose_acre": "100 - 125 ml فی ایکڑ",
         "tank_20l": "12 - 15 ml فی 20 لیٹر سپرے ڈولکی",
         "price_pkr": "Rs. 1,650 - 1,850 (250 ml پیک)",
-        "role": "سسٹمک پھپھوندی کش (بیماری روکنے اور ختم کرنے کے لیے بہترین)"
+        "role": "سسٹمک پھپھوندی کش (بیماری روکنے اور ختم کرنے کے لیے بہترین)",
+        "origin": "Multinational (Pakistan)"
       },
       {
         "brand": "Antracol 70 WP (اینٹراکول)",
@@ -812,7 +1107,8 @@
         "dose_acre": "500 - 600 گرام فی ایکڑ",
         "tank_20l": "60 - 70 گرام فی 20 لیٹر ڈولکی",
         "price_pkr": "Rs. 1,200 - 1,400 (1 کلو پیک)",
-        "role": "حفاظتی سپرے زنک کے ساتھ (پودے کو طاقت بھی دیتا ہے)"
+        "role": "حفاظتی سپرے زنک کے ساتھ (پودے کو طاقت بھی دیتا ہے)",
+        "origin": "Multinational (Pakistan)"
       },
       {
         "brand": "Cabrio Top (کبریو ٹاپ)",
@@ -821,7 +1117,28 @@
         "dose_acre": "600 گرام فی ایکڑ",
         "tank_20l": "60 گرام فی ڈولکی",
         "price_pkr": "Rs. 2,200 - 2,500 (600 گرام پیک)",
-        "role": "ڈبل ایکشن جدید پھپھوندی کش"
+        "role": "ڈبل ایکشن جدید پھپھوندی کش",
+        "origin": "Pakistani Company"
+      },
+      {
+        "brand": "Four Brothers Bumper (بمپر)",
+        "company": "Four Brothers Agri Services Pakistan (فور برادرز)",
+        "origin": "Pakistani Company",
+        "active": "Azoxystrobin 20% + Difenoconazole 12.5%",
+        "dose_acre": "200 ml فی ایکڑ",
+        "tank_20l": "40 ml فی ڈولکی",
+        "price_pkr": "Rs. 1,850 (250 ml پیک)",
+        "role": "ٹماٹر کے اگیتے جھلساؤ کا معیاری پاکستانی ڈبل ایکشن علاج"
+      },
+      {
+        "brand": "Tara Mancozeb 80% WP (تارہ مینکوزیب)",
+        "company": "Tara Group Pakistan (تارہ گروپ)",
+        "origin": "Pakistani Company",
+        "active": "Mancozeb 80% WP",
+        "dose_acre": "600 - 800 گرام فی ایکڑ",
+        "tank_20l": "120 گرام فی ڈولکی",
+        "price_pkr": "Rs. 1,100 (1 کلو پیک)",
+        "role": "کم قیمت پاکستانی حفاظتی سپرے"
       }
     ],
     "desi_organic": [
@@ -845,7 +1162,8 @@
         "dose_acre": "200 ml فی ایکڑ",
         "tank_20l": "20 - 25 ml فی 20 لیٹر ڈولکی",
         "price_pkr": "Rs. 2,100 - 2,400 (200 ml پیک)",
-        "role": "پچھیتے جھلسائو کی سب سے تیز اور جدید ترین دوا"
+        "role": "پچھیتے جھلسائو کی سب سے تیز اور جدید ترین دوا",
+        "origin": "Multinational (Pakistan)"
       },
       {
         "brand": "Acrobat MZ (ایکروبیٹ ایم زیڈ)",
@@ -854,7 +1172,8 @@
         "dose_acre": "800 - 1000 گرام فی ایکڑ",
         "tank_20l": "100 گرام فی ڈولکی",
         "price_pkr": "Rs. 1,600 - 1,900 (1 کلو پیک)",
-        "role": "سسٹمک اور کانٹیکٹ دونوں اثرات"
+        "role": "سسٹمک اور کانٹیکٹ دونوں اثرات",
+        "origin": "Pakistani Company"
       },
       {
         "brand": "Ridomil Gold 68 WG (ریڈومل گولڈ)",
@@ -863,7 +1182,18 @@
         "dose_acre": "250 - 300 گرام فی ایکڑ",
         "tank_20l": "35 - 40 گرام فی ڈولکی",
         "price_pkr": "Rs. 1,400 - 1,700 (250 گرام)",
-        "role": "کلاسک گولڈ اسٹینڈرڈ علاج"
+        "role": "کلاسک گولڈ اسٹینڈرڈ علاج",
+        "origin": "Multinational (Pakistan)"
+      },
+      {
+        "brand": "Evyol Metalaxyl + Mancozeb 72% WP (ایویول)",
+        "company": "Evyol Group Pakistan (ایویول گروپ)",
+        "origin": "Pakistani Company",
+        "active": "Metalaxyl 8% + Mancozeb 64%",
+        "dose_acre": "500 گرام فی ایکڑ",
+        "tank_20l": "85 گرام فی ڈولکی",
+        "price_pkr": "Rs. 1,350 (500 گرام پیک)",
+        "role": "ٹماٹر کے پچھیتے جھلساؤ کا پاکستانی سسٹمک حل"
       }
     ],
     "desi_organic": [
@@ -887,7 +1217,8 @@
         "dose_acre": "65 - 80 گرام فی ایکڑ",
         "tank_20l": "10 گرام فی ڈولکی",
         "price_pkr": "Rs. 1,750 - 2,050",
-        "role": "جدید فنگس کش پلس پودے کی سرسبزی"
+        "role": "جدید فنگس کش پلس پودے کی سرسبزی",
+        "origin": "Multinational (Pakistan)"
       },
       {
         "brand": "Topas 100 EC (ٹوپاس)",
@@ -896,7 +1227,18 @@
         "dose_acre": "100 ml فی ایکڑ",
         "tank_20l": "10 ml فی ڈولکی",
         "price_pkr": "Rs. 1,300 - 1,550",
-        "role": "سسٹمک پھپھوندی کش"
+        "role": "سسٹمک پھپھوندی کش",
+        "origin": "Multinational (Pakistan)"
+      },
+      {
+        "brand": "Tara Difenoconazole 25% EC (تارہ)",
+        "company": "Tara Group Pakistan (تارہ گروپ)",
+        "origin": "Pakistani Company",
+        "active": "Difenoconazole 25% EC",
+        "dose_acre": "150 - 200 ml فی ایکڑ",
+        "tank_20l": "30 - 40 ml فی ڈولکی",
+        "price_pkr": "Rs. 1,250 (250 ml پیک)",
+        "role": "ٹنل ٹماٹر کی پھپھوندی کا پاکستانی حل"
       }
     ],
     "desi_organic": [
@@ -919,7 +1261,8 @@
         "dose_acre": "400 - 500 ml فی ایکڑ",
         "tank_20l": "50 ml فی ڈولکی",
         "price_pkr": "Rs. 1,800 - 2,200",
-        "role": "براڈ سپیکٹرم حفاظتی دوا"
+        "role": "براڈ سپیکٹرم حفاظتی دوا",
+        "origin": "Multinational (Pakistan)"
       },
       {
         "brand": "Mancozeb 80 WP (ڈائیتھین ایم 45)",
@@ -928,7 +1271,18 @@
         "dose_acre": "800 گرام فی ایکڑ",
         "tank_20l": "80 گرام فی ڈولکی",
         "price_pkr": "Rs. 950 - 1,200 (1 کلو پیک)",
-        "role": "معاشی اور مؤثر فنگس کش"
+        "role": "معاشی اور مؤثر فنگس کش",
+        "origin": "Pakistani Company"
+      },
+      {
+        "brand": "Tara Chlorothalonil 75% WP (تارہ)",
+        "company": "Tara Group Pakistan (تارہ گروپ)",
+        "origin": "Pakistani Company",
+        "active": "Chlorothalonil 75% WP",
+        "dose_acre": "400 - 500 گرام فی ایکڑ",
+        "tank_20l": "80 - 100 گرام فی ڈولکی",
+        "price_pkr": "Rs. 1,150 (500 گرام پیک)",
+        "role": "سیپٹوریا دھبوں کا معیاری پاکستانی علاج"
       }
     ],
     "desi_organic": [
@@ -950,7 +1304,8 @@
         "dose_acre": "150 - 200 ml فی ایکڑ",
         "tank_20l": "15 - 20 ml فی 20 لیٹر ڈولکی",
         "price_pkr": "Rs. 1,450 - 1,700 (200 ml)",
-        "role": "مکڑی مار زہر کی نمبر ون دوا"
+        "role": "مکڑی مار زہر کی نمبر ون دوا",
+        "origin": "Multinational (Pakistan)"
       },
       {
         "brand": "Oberon 240 SC (اوبرون)",
@@ -959,7 +1314,18 @@
         "dose_acre": "150 ml فی ایکڑ",
         "tank_20l": "15 ml فی ڈولکی",
         "price_pkr": "Rs. 2,100 - 2,400",
-        "role": "انڈوں اور بڑی مکڑی دونوں کا مکمل خاتمہ"
+        "role": "انڈوں اور بڑی مکڑی دونوں کا مکمل خاتمہ",
+        "origin": "Multinational (Pakistan)"
+      },
+      {
+        "brand": "Four Brothers Abamectin 1.8% EC (ایبامیکٹن)",
+        "company": "Four Brothers Agri Services Pakistan (فور برادرز)",
+        "origin": "Pakistani Company",
+        "active": "Abamectin 1.8% EC",
+        "dose_acre": "200 ml فی ایکڑ",
+        "tank_20l": "40 ml فی ڈولکی",
+        "price_pkr": "Rs. 950 (200 ml پیک)",
+        "role": "جوؤں (Mites) کے خاتمے کا سستا پاکستانی حل"
       }
     ],
     "desi_organic": [
@@ -982,7 +1348,8 @@
         "dose_acre": "100 ml فی ایکڑ",
         "tank_20l": "10 ml فی ڈولکی",
         "price_pkr": "Rs. 2,800 - 3,200",
-        "role": "انتہائی طاقتور جدید کیمسٹری"
+        "role": "انتہائی طاقتور جدید کیمسٹری",
+        "origin": "Pakistani Company"
       },
       {
         "brand": "Score 250 EC (سکور)",
@@ -991,7 +1358,18 @@
         "dose_acre": "125 ml فی ایکڑ",
         "tank_20l": "15 ml فی ڈولکی",
         "price_pkr": "Rs. 1,750",
-        "role": "سسٹمک علاج"
+        "role": "سسٹمک علاج",
+        "origin": "Multinational (Pakistan)"
+      },
+      {
+        "brand": "Auriga Azoxystrobin + Tebuconazole (اوریگا)",
+        "company": "Auriga Group Pakistan (اوریگا گروپ)",
+        "origin": "Pakistani Company",
+        "active": "Azoxystrobin + Tebuconazole",
+        "dose_acre": "200 ml فی ایکڑ",
+        "tank_20l": "40 ml فی ڈولکی",
+        "price_pkr": "Rs. 1,750 (250 ml پیک)",
+        "role": "ٹارگٹ اسپاٹ کا پاکستانی سسٹمک علاج"
       }
     ],
     "desi_organic": [
@@ -1013,7 +1391,8 @@
         "dose_acre": "125 ml فی ایکڑ",
         "tank_20l": "12 - 15 ml فی ڈولکی",
         "price_pkr": "Rs. 2,400 - 2,700",
-        "role": "سفید مکھی کے بچوں اور بڑوں کا مکمل صفایا (ٹو-وے سسٹمک)"
+        "role": "سفید مکھی کے بچوں اور بڑوں کا مکمل صفایا (ٹو-وے سسٹمک)",
+        "origin": "Multinational (Pakistan)"
       },
       {
         "brand": "Admiral 10 EC (ایڈمرل)",
@@ -1022,7 +1401,8 @@
         "dose_acre": "200 ml فی ایکڑ",
         "tank_20l": "20 ml فی ڈولکی",
         "price_pkr": "Rs. 1,100 - 1,350",
-        "role": "مکھی کے انڈوں اور بچوں کی افزائش روکتا ہے (IGR)"
+        "role": "مکھی کے انڈوں اور بچوں کی افزائش روکتا ہے (IGR)",
+        "origin": "Multinational (Pakistan)"
       },
       {
         "brand": "Mospilan 20 SP (موسپیلان)",
@@ -1031,7 +1411,18 @@
         "dose_acre": "125 گرام فی ایکڑ",
         "tank_20l": "15 گرام فی ڈولکی",
         "price_pkr": "Rs. 850 - 1,100",
-        "role": "تیز اثر مکھی مار دوا"
+        "role": "تیز اثر مکھی مار دوا",
+        "origin": "Pakistani Company"
+      },
+      {
+        "brand": "Sayban Acetamiprid 20% SP (سائبان ایسیٹامیپرڈ)",
+        "company": "Auriga / Sayban Group Pakistan (سائبان پاکستان)",
+        "origin": "Pakistani Company",
+        "active": "Acetamiprid 20% SP",
+        "dose_acre": "150 گرام فی ایکڑ",
+        "tank_20l": "25 گرام فی ڈولکی",
+        "price_pkr": "Rs. 880 (200 گرام پیک)",
+        "role": "سفید مکھی کے فوری کنٹرول کا کم خرچ پاکستانی متبادل"
       }
     ],
     "desi_organic": [
@@ -1055,7 +1446,8 @@
         "dose_acre": "200 گرام فی 10 لیٹر پانی",
         "tank_20l": "400 گرام دودھ کا پاؤڈر",
         "price_pkr": "Rs. 400 - 600",
-        "role": "مکینیکل پھیلاؤ کی روک تھام"
+        "role": "مکینیکل پھیلاؤ کی روک تھام",
+        "origin": "Pakistani Company"
       }
     ],
     "desi_organic": [
@@ -1078,7 +1470,8 @@
         "dose_acre": "1 سے 2 کلو فی ایکڑ سپرے یا ڈرپ",
         "tank_20l": "100 گرام فی ڈولکی",
         "price_pkr": "Rs. 1,200 - 1,500 (2 کلو پیک)",
-        "role": "پھولوں اور پھل کی تعداد بڑھانے والا مقوی سپرے"
+        "role": "پھولوں اور پھل کی تعداد بڑھانے والا مقوی سپرے",
+        "origin": "Pakistani Company"
       },
       {
         "brand": "Fauji Zinc Chelate (ایف ایف سی چلیٹڈ زنک)",
@@ -1087,7 +1480,18 @@
         "dose_acre": "250 گرام فی ایکڑ",
         "tank_20l": "25 گرام فی ڈولکی",
         "price_pkr": "Rs. 600 - 800",
-        "role": "سبز مادے اور پودے کی قوت میں اضافہ"
+        "role": "سبز مادے اور پودے کی قوت میں اضافہ",
+        "origin": "Pakistani Company"
+      },
+      {
+        "brand": "Sarsabz NPK 20:20:20 Foliar (سرسَبز)",
+        "company": "Fatima Fertilizer / Sarsabz (فاطمہ فرٹیلائزر)",
+        "origin": "Pakistani Company",
+        "active": "NPK 20:20:20 + Trace Elements",
+        "dose_acre": "1 کلو فی ایکڑ سپرے",
+        "tank_20l": "150 گرام فی ڈولکی",
+        "price_pkr": "Rs. 1,180 (1 کلو پیک)",
+        "role": "ٹماٹر کی پیداوار اور پھول بڑھانے والی پاکستانی کھاد"
       }
     ],
     "desi_organic": [

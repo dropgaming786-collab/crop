@@ -1,6 +1,7 @@
 import React, { useEffect, useState, useRef } from 'react';
 import { consultGeminiAgronomist } from '../utils/edgeInference';
 import { estimateTreatmentPlan } from '../utils/treatmentEstimator';
+import SatelliteFieldModal from '../components/SatelliteFieldModal';
 
 function isSupportedImageFile(file) {
   if (!file) return false;
@@ -45,17 +46,20 @@ function formatCropDisease(crop, disease) {
   return `${crop} — ${cleanD}`;
 }
 
-function getCompanyBadgeStyle(company = '') {
+function getCompanyBadgeStyle(company = '', origin = '') {
+  if (origin === 'Pakistani Company' || /Four Brothers|Tara|Evyol|Auriga|Sayban|Sohni Dharti|Fatima|Sarsabz|FFC|Engro|Kanzo|Ali Akbar|Swat/i.test(company)) {
+    return 'bg-emerald-50 text-emerald-900 border-emerald-300';
+  }
   if (company.includes('Syngenta')) {
     return 'bg-sky-50 text-sky-800 border-sky-200';
   }
   if (company.includes('Bayer')) {
-    return 'bg-emerald-50 text-emerald-800 border-emerald-200';
+    return 'bg-teal-50 text-teal-800 border-teal-200';
   }
   if (company.includes('FMC') || company.includes('Corteva')) {
     return 'bg-rose-50 text-rose-800 border-rose-200';
   }
-  if (company.includes('BASF') || company.includes('Kanzo') || company.includes('Ali Akbar')) {
+  if (company.includes('BASF')) {
     return 'bg-violet-50 text-violet-800 border-violet-200';
   }
   return 'bg-surface-container text-primary border-surface-container-high';
@@ -83,7 +87,9 @@ export default function FieldScanner({
   const [showDifferential, setShowDifferential] = useState(false);
   const [userAcres, setUserAcres] = useState(2.0);
   const [selectedBrandIdx, setSelectedBrandIdx] = useState(0);
-  const [sprayPasses, setSprayPasses] = useState(1);
+  const [sprayPasses, setSprayPasses] = useState(null);
+  const [isSatelliteModalOpen, setIsSatelliteModalOpen] = useState(false);
+  const [satelliteSummary, setSatelliteSummary] = useState(null);
   const [aiAdvisory, setAiAdvisory] = useState(null);
   const [aiLoading, setAiLoading] = useState(false);
   const [aiError, setAiError] = useState(null);
@@ -94,6 +100,7 @@ export default function FieldScanner({
 
   if (diagnosis?.scan_id && diagnosis.scan_id !== lastScanId) {
     setLastScanId(diagnosis.scan_id);
+    setSprayPasses(null);
     setAiAdvisory(null);
     setAiError(null);
     setAiQuestion('');
@@ -190,6 +197,14 @@ export default function FieldScanner({
 
   return (
     <div className="flex flex-col w-full py-space-md pb-space-xl gap-space-lg">
+      <SatelliteFieldModal
+        isOpen={isSatelliteModalOpen}
+        onClose={() => setIsSatelliteModalOpen(false)}
+        onApplyArea={(satData) => {
+          setUserAcres(satData.acres);
+          setSatelliteSummary(satData);
+        }}
+      />
       {/* Top Edge AI Command Banner */}
       <div className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-primary via-primary-container to-secondary p-space-lg text-on-primary shadow-md border border-white/10">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-space-md relative z-10">
@@ -564,8 +579,13 @@ export default function FieldScanner({
                 </span>
                 <span>•</span>
                 <span>
-                  <strong>Severity:</strong> {diagnosis.severity_stage} ({diagnosis.compromised_pct}% tissue affected)
+                  <strong>Disease Rate (Image-Measured):</strong> {diagnosis.severity_stage} ({diagnosis.compromised_pct}% infected leaf tissue)
                 </span>
+                {diagnosis.lesion_metrics && !isHealthy && (
+                  <span className="font-data-mono text-[12px] bg-white/70 px-2 py-0.5 rounded-md border border-rose-200">
+                    Necrosis: {diagnosis.lesion_metrics.necrosis_pct}% • Chlorosis: {diagnosis.lesion_metrics.chlorosis_pct}% • Leaf Area: {diagnosis.lesion_metrics.leaf_coverage_pct}%
+                  </span>
+                )}
               </div>
             </div>
           )}
@@ -1028,34 +1048,66 @@ export default function FieldScanner({
                   </div>
                 ) : null}
 
-                {/* Controls Row: Acres + Brand Selector + Spray Rounds */}
+                {/* Controls Row: Acres + Satellite Area + Brand Selector + Spray Rounds */}
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-space-md items-stretch">
-                  <div className="lg:col-span-5 bg-surface-container-low rounded-xl p-4 border border-surface-container flex flex-col justify-center">
-                    <div className="flex justify-between items-center mb-2">
+                  <div className="lg:col-span-5 bg-surface-container-low rounded-xl p-4 border border-surface-container flex flex-col justify-between gap-2.5">
+                    <div className="flex justify-between items-center gap-2">
                       <span className="font-label-sm font-bold text-primary">Farm Area (Acres)</span>
-                      <span className="font-data-mono text-lg font-extrabold text-secondary">{userAcres} Acres</span>
+                      <div className="flex items-center gap-1.5">
+                        <input
+                          type="number"
+                          min="0.1"
+                          max="500"
+                          step="0.1"
+                          value={userAcres}
+                          onChange={(e) => {
+                            const v = parseFloat(e.target.value);
+                            if (!Number.isNaN(v) && v >= 0.1) setUserAcres(Math.min(500, v));
+                          }}
+                          className="w-20 px-2 py-1 rounded-lg bg-white border border-surface-container font-data-mono text-sm font-extrabold text-secondary text-right outline-none"
+                        />
+                        <span className="font-data-mono text-xs font-bold text-on-surface-variant">ac</span>
+                      </div>
                     </div>
                     <input
                       type="range"
                       min="0.5"
-                      max="20"
+                      max="25"
                       step="0.5"
-                      value={userAcres}
+                      value={Math.min(25, userAcres)}
                       onChange={(e) => setUserAcres(Number(e.target.value))}
                       className="w-full h-2 bg-surface-container-high rounded-full appearance-none cursor-pointer accent-secondary"
                     />
-                    <div className="flex justify-between font-data-mono text-[11px] text-on-surface-variant mt-1.5">
-                      <span>0.5 Acre</span>
-                      <span>10 Acres</span>
-                      <span>20 Acres</span>
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span className="font-data-mono text-[11px] text-on-surface-variant">
+                        = {(userAcres * 8).toFixed(1)} Kanals • {(userAcres * 0.4047).toFixed(2)} ha
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => setIsSatelliteModalOpen(true)}
+                        className="px-2.5 py-1 rounded-lg bg-primary hover:bg-primary-container text-on-primary font-label-sm text-[11px] font-bold flex items-center gap-1"
+                      >
+                        <span className="material-symbols-outlined text-[14px]">satellite_alt</span>
+                        <span>Measure via Satellite</span>
+                      </button>
                     </div>
+                    {satelliteSummary && (
+                      <div className="text-[11px] px-2.5 py-1.5 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-950 flex flex-wrap items-center justify-between gap-1">
+                        <span>🛰️ Satellite GPS: <strong>{satelliteSummary.gps}</strong></span>
+                        {satelliteSummary.weatherInfo && (
+                          <span>
+                            {satelliteSummary.weatherInfo.spraySafe ? '✅ Spray Safe' : '⚠️ Wind/Weather Caution'} ({satelliteSummary.weatherInfo.windKmh} km/h)
+                          </span>
+                        )}
+                      </div>
+                    )}
                   </div>
 
                   {/* Brand Selector */}
                   <div className="lg:col-span-7 bg-surface-container-low rounded-xl p-4 border border-surface-container flex flex-col justify-between gap-2.5">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <span className="font-label-sm font-bold text-primary">
-                        {isHealthy ? 'Select Booster Product' : 'Select Prescribed Brand for Estimate'}
+                        {isHealthy ? 'Select Booster Product' : 'Select Prescribed Brand (Severity-Adjusted)'}
                       </span>
                       {estimate.protocol.mode === 'foliar' && !isHealthy && (
                         <div className="flex items-center gap-1 bg-surface-container-lowest p-0.5 rounded-lg border border-surface-container">
@@ -1065,7 +1117,7 @@ export default function FieldScanner({
                               type="button"
                               onClick={() => setSprayPasses(rounds)}
                               className={`px-2.5 py-1 rounded-md font-label-sm text-[11px] font-bold transition-colors ${
-                                sprayPasses === rounds
+                                estimate.effectivePasses === rounds
                                   ? 'bg-primary text-on-primary'
                                   : 'text-on-surface-variant hover:text-on-surface'
                               }`}
@@ -1091,6 +1143,7 @@ export default function FieldScanner({
                                 : 'bg-surface-container-lowest text-primary border-surface-container-high hover:border-secondary'
                             }`}
                           >
+                            {b.origin === 'Pakistani Company' ? '🇵🇰 ' : ''}
                             {b.brand}
                           </button>
                         );
@@ -1099,17 +1152,18 @@ export default function FieldScanner({
                   </div>
                 </div>
 
-                {/* 4 Disease-Accurate Output Cards */}
+                {/* 4 Exact Disease-Rate-Adjusted Output Cards */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-space-sm">
-                  {/* 1. Water & 20L Tanks */}
+                  {/* 1. Exact Water & 20L Tanks */}
                   <div className="rounded-xl bg-sky-50 border border-sky-200 p-4 text-center flex flex-col justify-center">
                     <div className="font-urdu text-xs font-bold text-sky-800" dir="rtl" lang="ur">
-                      🪣 درکار 20 لیٹر ڈولکیاں
+                      🪣 درکار پانی اور 20 لیٹر ڈولکیاں
                     </div>
                     <div className="font-metric-display text-2xl font-extrabold text-sky-700 my-1">
                       {estimate.totalTanks > 0 ? (
                         <>
-                          {estimate.totalTanks} <span className="font-urdu text-base">ڈولکیاں</span>
+                          {estimate.totalWaterLiters.toLocaleString()} L{' '}
+                          <span className="font-urdu text-sm font-bold">({estimate.totalTanks} ڈولکیاں)</span>
                         </>
                       ) : (
                         <span className="font-urdu text-lg">{estimate.protocol.mode === 'flood' ? 'آبپاشی فلڈ' : 'برش / لیپ'}</span>
@@ -1117,25 +1171,25 @@ export default function FieldScanner({
                     </div>
                     <div className="font-urdu text-xs text-sky-800" dir="rtl" lang="ur">
                       {estimate.totalTanks > 0
-                        ? `(${estimate.totalWaterLiters} لیٹر پانی • ${estimate.protocol.tanksPerAcre}/ایکڑ)`
+                        ? `فی ایکڑ ${estimate.protocol.waterPerAcreL} لیٹر × ${userAcres} ایکڑ (${estimate.effectivePasses} اسپرے)`
                         : estimate.protocol.labelUr}
                     </div>
                   </div>
 
-                  {/* 2. Exact Chemical Quantity Needed */}
+                  {/* 2. Exact Medicine Quantity (Severity-Adjusted) */}
                   <div className="rounded-xl bg-violet-50 border border-violet-200 p-4 text-center flex flex-col justify-center">
                     <div className="font-urdu text-xs font-bold text-violet-900" dir="rtl" lang="ur">
-                      🧪 درکار دوا کی کل مقدار
+                      🧪 درکار دوا کی درست مقدار ({estimate.diseaseRatePct}% مرض)
                     </div>
                     <div className="font-metric-display text-2xl font-extrabold text-violet-800 my-1">
-                      {estimate.qtyDisplay}
+                      {estimate.exactQtyDisplay}
                     </div>
-                    <div className="font-urdu text-xs text-violet-900 truncate" dir="rtl" lang="ur" title={estimate.selectedBrand.tank_20l}>
-                      فی ڈولکی: {estimate.selectedBrand.tank_20l}
+                    <div className="font-urdu text-xs text-violet-900" dir="rtl" lang="ur">
+                      فی ڈولکی (20L): <strong>{estimate.exactPerTankDisplay}</strong> • {estimate.selectedBrand.tank_20l}
                     </div>
                   </div>
 
-                  {/* 3. Dealer Purchase Budget (Packs Needed) */}
+                  {/* 3. Exact Medicine Purchase Expense (PKR) */}
                   <div
                     className={`rounded-xl border p-4 text-center flex flex-col justify-center ${
                       !isConfident
@@ -1145,40 +1199,33 @@ export default function FieldScanner({
                   >
                     <div className="font-urdu text-xs font-bold text-emerald-950" dir="rtl" lang="ur">
                       {!isConfident
-                        ? '⏸️ مشروط خریداری خرچ (اگر تصدیق ہو)'
+                        ? '⏸️ مشروط دوا خریداری (اگر تصدیق ہو)'
                         : isHealthy
-                        ? '🌱 متوقع کھاد / ٹانک خریداری'
-                        : '💰 متوقع کل پیکٹ خریداری خرچ'}
+                        ? '🌱 کھاد / ٹانک خریداری خرچ'
+                        : '💰 دوا کا درست خریداری خرچ'}
                     </div>
                     <div
                       className={`font-metric-display text-xl sm:text-2xl font-extrabold my-1 ${
                         !isConfident ? 'text-amber-800' : 'text-emerald-700'
                       }`}
                     >
-                      {estimate.dealerCostMin === estimate.dealerCostMax
-                        ? `Rs. ${estimate.dealerCostMin.toLocaleString()}`
-                        : `Rs. ${estimate.dealerCostMin.toLocaleString()} – ${estimate.dealerCostMax.toLocaleString()}`}
+                      Rs. {estimate.exactDealerCost.toLocaleString()}
                     </div>
                     <div className="font-urdu text-xs text-emerald-900" dir="rtl" lang="ur">
-                      ({estimate.packsNeeded} × {estimate.packSizeDisplay} پیکٹ • {userAcres} ایکڑ)
+                      ({estimate.packsNeeded} × {estimate.packSizeDisplay} پیکٹ @ Rs. {estimate.exactPackPrice.toLocaleString()} • بچت: {estimate.leftoverDisplay})
                     </div>
                   </div>
 
-                  {/* 4. Exact Per-Acre Consumed Value */}
+                  {/* 4. Total Field Expense (Medicine + Spray Labor) */}
                   <div className="rounded-xl bg-surface-container-low border border-surface-container-high p-4 text-center flex flex-col justify-center">
                     <div className="font-label-sm text-xs font-bold text-primary">
-                      Effective Field Cost / Acre
+                      Total Field Expense (Medicine + Labor)
                     </div>
                     <div className="font-metric-display text-xl sm:text-2xl font-extrabold text-primary my-1">
-                      {estimate.perAcreFieldMin === estimate.perAcreFieldMax
-                        ? `Rs. ${estimate.perAcreFieldMin.toLocaleString()}`
-                        : `Rs. ${estimate.perAcreFieldMin.toLocaleString()} – ${estimate.perAcreFieldMax.toLocaleString()}`}
+                      Rs. {estimate.exactTotalExpense.toLocaleString()}
                     </div>
                     <div className="font-body-sm text-[11px] text-on-surface-variant">
-                      Proportional used value: Rs.{' '}
-                      {estimate.fieldCostMin === estimate.fieldCostMax
-                        ? estimate.fieldCostMin.toLocaleString()
-                        : `${estimate.fieldCostMin.toLocaleString()} – ${estimate.fieldCostMax.toLocaleString()}`}
+                      Used Chem: Rs. {estimate.exactFieldCost.toLocaleString()} • Labor: Rs. {estimate.exactLaborCost.toLocaleString()}
                     </div>
                   </div>
                 </div>
@@ -1264,13 +1311,21 @@ export default function FieldScanner({
                       >
                         <div className="flex flex-wrap items-center justify-between gap-2">
                           <span className="font-headline-sm text-base font-extrabold text-primary">{b.brand}</span>
-                          <span
-                            className={`px-2.5 py-0.5 rounded-full border font-label-sm text-[11px] font-bold ${getCompanyBadgeStyle(
-                              b.company
-                            )}`}
-                          >
-                            {b.company}
-                          </span>
+                          <div className="flex flex-wrap items-center gap-1.5">
+                            {b.origin === 'Pakistani Company' && (
+                              <span className="px-2 py-0.5 rounded-full bg-emerald-600 text-white font-label-sm text-[10px] font-bold">
+                                🇵🇰 Pakistani Brand
+                              </span>
+                            )}
+                            <span
+                              className={`px-2.5 py-0.5 rounded-full border font-label-sm text-[11px] font-bold ${getCompanyBadgeStyle(
+                                b.company,
+                                b.origin
+                              )}`}
+                            >
+                              {b.company}
+                            </span>
+                          </div>
                         </div>
 
                         <div className="flex flex-wrap items-center gap-2 text-body-sm">

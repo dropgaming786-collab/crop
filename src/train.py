@@ -181,9 +181,9 @@ def train(
         print("❌ Cannot proceed without datasets. Please run data/download_datasets.py first.")
         return
 
-    # Class-weighted loss to counter PlantVillage imbalance
+    # Class-weighted loss with label smoothing to reduce overconfidence & improve generalization
     class_weights = data_bundle["class_weights"].to(device)
-    criterion = nn.CrossEntropyLoss(weight=class_weights)
+    criterion = nn.CrossEntropyLoss(weight=class_weights, label_smoothing=0.05)
 
     # Build model
     model = build_model(num_classes=NUM_CLASSES, pretrained=True)
