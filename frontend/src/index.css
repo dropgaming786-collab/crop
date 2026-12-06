@@ -7,8 +7,9 @@
     margin: 0;
     padding: 0;
     font-family: 'Inter', 'Noto Sans Arabic', sans-serif;
-    background-color: #faf8ff;
-    color: #131b2e;
+    background-color: #090f0d;
+    color: #ecfdf5;
+    color-scheme: dark;
   }
   body {
     overscroll-behavior: none;
@@ -24,9 +25,15 @@
   width: 6px;
   height: 6px;
 }
+::-webkit-scrollbar-track {
+  background: #090f0d;
+}
 ::-webkit-scrollbar-thumb {
-  background: rgba(0, 54, 51, 0.2);
+  background: rgba(16, 185, 129, 0.28);
   border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(16, 185, 129, 0.45);
 }
 
 .material-symbols-outlined {
@@ -43,4 +50,19 @@
   direction: ltr;
   -webkit-font-feature-settings: 'liga';
   -webkit-font-smoothing: antialiased;
+}
+
+/* Crisp light-background printing for Spray Parchi */
+@media print {
+  html, body {
+    background-color: #ffffff !important;
+    color: #111827 !important;
+    color-scheme: light;
+  }
+  .hud-card {
+    background: #ffffff !important;
+    color: #111827 !important;
+    border-color: #d1d5db !important;
+    box-shadow: none !important;
+  }
 }

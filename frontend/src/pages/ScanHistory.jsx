@@ -57,46 +57,47 @@ export default function ScanHistory({ searchQuery, showToast, cloudServices, onO
   };
 
   return (
-    <div className="py-space-md flex flex-col gap-space-md pb-space-xl">
+    <div className="py-5 flex flex-col gap-4 pb-12">
       {/* Header Bar */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-space-md pb-space-md border-b border-surface-container">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-emerald-500/20">
         <div>
-          <div className="flex items-center gap-2 mb-1">
-            <span className="font-data-mono text-label-sm text-secondary font-bold uppercase tracking-wider">
-              {cloudSynced
-                ? 'Neon Postgres Cloud Sync + Browser Storage'
-                : 'Offline Local Log • Browser Storage + Seeded DB'}
-            </span>
-          </div>
-          <h1 className="font-headline-lg text-primary font-bold">Diagnostic Scan History</h1>
-          <p className="font-body-md text-on-surface-variant">
-            Every uploaded or camera-captured leaf specimen is saved automatically in your local diagnostic log.
+          <span className="font-data-mono text-[11px] text-emerald-400 font-bold uppercase tracking-wider">
+            {cloudSynced
+              ? 'Neon Postgres Cloud Sync + Browser Storage'
+              : 'Offline Local Log • Browser Storage + Seeded DB'}
+          </span>
+          <h1 className="font-headline-lg text-white font-bold mt-0.5">Diagnostic Scan History</h1>
+          <p className="font-body-md text-emerald-100/70">
+            Every uploaded or camera-captured leaf specimen is logged with severity, confidence, and sector telemetry.
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
           <button
+            type="button"
             onClick={() => {
               loadScans();
               showToast('Scan history refreshed.');
             }}
-            className="flex items-center gap-1.5 px-3 py-2 rounded-lg bg-surface-container-lowest hover:bg-surface-container text-on-surface font-label-md border border-surface-container font-semibold transition-colors"
+            className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#111c18] hover:bg-[#162520] text-emerald-100 font-label-md border border-emerald-500/25 font-semibold transition-colors"
           >
-            <span className="material-symbols-outlined text-[18px] text-secondary">refresh</span>
+            <span className="material-symbols-outlined text-[18px] text-emerald-400">refresh</span>
             <span>Refresh</span>
           </button>
           <button
+            type="button"
             onClick={handleExportCsv}
             disabled={!filteredScans.length}
-            className="flex items-center gap-1.5 px-3 py-2 rounded-lg bg-surface-container-lowest hover:bg-surface-container text-on-surface font-label-md border border-surface-container font-semibold transition-colors disabled:opacity-40"
+            className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#111c18] hover:bg-[#162520] text-emerald-100 font-label-md border border-emerald-500/25 font-semibold transition-colors disabled:opacity-40"
           >
-            <span className="material-symbols-outlined text-[18px] text-primary">table_view</span>
+            <span className="material-symbols-outlined text-[18px] text-sky-400">table_view</span>
             <span>Export CSV</span>
           </button>
           <button
+            type="button"
             onClick={handleExportJson}
             disabled={!filteredScans.length}
-            className="flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-primary text-on-primary hover:bg-primary-container font-label-md font-bold transition-colors disabled:opacity-40"
+            className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-500 text-slate-950 hover:bg-emerald-400 font-label-md font-extrabold transition-colors disabled:opacity-40"
           >
             <span className="material-symbols-outlined text-[18px]">download</span>
             <span>Export JSON</span>
@@ -106,7 +107,7 @@ export default function ScanHistory({ searchQuery, showToast, cloudServices, onO
 
       {/* Filter Pills */}
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex items-center gap-1 bg-surface-container-low p-1 rounded-lg border border-surface-container/60">
+        <div className="flex items-center gap-1 bg-[#111c18] p-1 rounded-xl border border-emerald-500/20">
           {[
             { id: 'all', label: `All Records (${scans.length})` },
             { id: 'infected', label: 'Infected' },
@@ -114,11 +115,12 @@ export default function ScanHistory({ searchQuery, showToast, cloudServices, onO
           ].map((tab) => (
             <button
               key={tab.id}
+              type="button"
               onClick={() => setStatusFilter(tab.id)}
-              className={`px-3 py-1.5 rounded-md font-label-md text-label-sm transition-all ${
+              className={`px-3 py-1.5 rounded-lg font-label-md text-[12px] transition-all ${
                 statusFilter === tab.id
-                  ? 'bg-surface-container-lowest text-primary font-bold shadow-xs'
-                  : 'text-on-surface-variant hover:text-on-surface'
+                  ? 'bg-emerald-500 text-slate-950 font-bold'
+                  : 'text-emerald-100/70 hover:text-white'
               }`}
             >
               {tab.label}
@@ -127,8 +129,9 @@ export default function ScanHistory({ searchQuery, showToast, cloudServices, onO
         </div>
 
         <button
+          type="button"
           onClick={onOpenScanner}
-          className="flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-secondary text-on-secondary hover:bg-secondary/90 font-label-md text-label-sm font-bold transition-colors"
+          className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/40 text-emerald-200 font-label-md text-[12px] font-bold transition-colors"
         >
           <span className="material-symbols-outlined text-[18px]">add_a_photo</span>
           <span>New Leaf Scan</span>
@@ -136,25 +139,25 @@ export default function ScanHistory({ searchQuery, showToast, cloudServices, onO
       </div>
 
       {/* Data Table */}
-      <div className="bg-surface-container-lowest rounded-2xl border border-surface-container shadow-sm overflow-hidden">
+      <div className="bg-[#111c18] rounded-2xl border border-emerald-500/25 shadow-xl overflow-hidden">
         {filteredScans.length === 0 ? (
-          <div className="p-12 text-center text-on-surface-variant font-body-md">
+          <div className="p-12 text-center text-emerald-100/60 font-body-md">
             No matching scan records found. Try clearing your filter or scanning a new leaf specimen.
           </div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="bg-surface-container-low/80 border-b border-surface-container font-label-sm text-on-surface-variant uppercase tracking-wider">
+                <tr className="bg-[#0d1613] border-b border-emerald-500/20 font-label-sm text-emerald-300/80 uppercase tracking-wider">
                   <th className="py-3 px-4">Specimen ID</th>
                   <th className="py-3 px-4">Timestamp</th>
-                  <th className="py-3 px-4">Crop & Disease</th>
+                  <th className="py-3 px-4">Crop &amp; Disease</th>
                   <th className="py-3 px-4">Confidence</th>
-                  <th className="py-3 px-4">Severity Stage</th>
+                  <th className="py-3 px-4">Disease Rate &amp; Stage</th>
                   <th className="py-3 px-4">Auto-Detected Sector</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-surface-container font-body-sm">
+              <tbody className="divide-y divide-emerald-500/10 font-body-sm">
                 {filteredScans.map((scan) => {
                   const isHealthy = String(scan.disease || '').toLowerCase().includes('healthy');
                   const confPct =
@@ -163,37 +166,44 @@ export default function ScanHistory({ searchQuery, showToast, cloudServices, onO
                       : `${Number(scan.confidence).toFixed(1)}%`;
 
                   return (
-                    <tr key={scan.id} className="hover:bg-surface-container-low/40 transition-colors">
-                      <td className="py-3.5 px-4 font-data-mono font-bold text-primary">{scan.id}</td>
-                      <td className="py-3.5 px-4 font-data-mono text-[12px] text-on-surface-variant">
+                    <tr key={scan.id} className="hover:bg-white/[0.03] transition-colors">
+                      <td className="py-3.5 px-4 font-data-mono font-bold text-emerald-300">{scan.id}</td>
+                      <td className="py-3.5 px-4 font-data-mono text-[12px] text-emerald-100/60">
                         {scan.timestamp}
                       </td>
                       <td className="py-3.5 px-4">
                         <div className="flex items-center gap-2">
-                          <span className={`w-2.5 h-2.5 rounded-full ${isHealthy ? 'bg-secondary' : 'bg-error'}`}></span>
+                          <span
+                            className={`w-2.5 h-2.5 rounded-full ${
+                              isHealthy ? 'bg-emerald-400' : 'bg-rose-400'
+                            }`}
+                          />
                           <div>
-                            <div className="font-bold text-on-surface">
+                            <div className="font-bold text-white">
                               {scan.crop} — {scan.disease}
                             </div>
                             {scan.scientific_name && (
-                              <div className="text-[11px] text-on-surface-variant italic">{scan.scientific_name}</div>
+                              <div className="text-[11px] text-emerald-100/55 italic">
+                                {scan.scientific_name}
+                              </div>
                             )}
                           </div>
                         </div>
                       </td>
-                      <td className="py-3.5 px-4 font-data-mono font-bold text-primary">{confPct}</td>
+                      <td className="py-3.5 px-4 font-data-mono font-bold text-emerald-200">{confPct}</td>
                       <td className="py-3.5 px-4">
                         <span
-                          className={`px-2.5 py-1 rounded-full text-[11px] font-bold ${
+                          className={`px-2.5 py-1 rounded-full text-[11px] font-bold border ${
                             isHealthy
-                              ? 'bg-secondary-container/70 text-on-secondary-fixed-variant'
-                              : 'bg-error-container text-on-error-container'
+                              ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30'
+                              : 'bg-rose-500/15 text-rose-300 border-rose-500/30'
                           }`}
                         >
+                          {scan.compromised_area_pct != null ? `${scan.compromised_area_pct}% • ` : ''}
                           {scan.severity_stage}
                         </span>
                       </td>
-                      <td className="py-3.5 px-4 text-[12px] text-on-surface-variant font-medium">
+                      <td className="py-3.5 px-4 text-[12px] text-emerald-100/75 font-medium">
                         {scan.sector}
                       </td>
                     </tr>

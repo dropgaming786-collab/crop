@@ -206,12 +206,12 @@ export default function SatelliteFieldModal({ isOpen, onClose, onApplyArea }) {
   };
 
   return (
-    <div className="fixed inset-0 z-[80] bg-black/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5">
-      <div className="bg-surface-container-lowest rounded-2xl border border-surface-container shadow-2xl w-full max-w-5xl max-h-[92vh] flex flex-col overflow-hidden">
+    <div className="fixed inset-0 z-[80] bg-black/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5">
+      <div className="bg-[#111c18] rounded-2xl border border-emerald-500/30 shadow-2xl w-full max-w-5xl max-h-[92vh] flex flex-col overflow-hidden text-emerald-50">
         {/* Header */}
-        <div className="px-5 py-3.5 bg-primary text-on-primary flex items-center justify-between gap-3">
+        <div className="px-5 py-3.5 bg-[#0b1411] border-b border-emerald-500/25 flex items-center justify-between gap-3">
           <div>
-            <div className="font-data-mono text-[10px] uppercase tracking-wider text-secondary-fixed font-bold">
+            <div className="font-data-mono text-[10px] uppercase tracking-wider text-emerald-400 font-bold">
               Free Satellite &amp; Sentinel-2 L2A Area Measurement
             </div>
             <h3 className="font-headline-sm font-bold text-white">
@@ -221,26 +221,26 @@ export default function SatelliteFieldModal({ isOpen, onClose, onApplyArea }) {
           <button
             type="button"
             onClick={onClose}
-            className="w-8 h-8 rounded-lg bg-white/15 hover:bg-white/25 flex items-center justify-center text-white"
+            className="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 flex items-center justify-center text-white"
           >
             <span className="material-symbols-outlined text-[20px]">close</span>
           </button>
         </div>
 
         {/* Controls Bar */}
-        <div className="p-3.5 bg-surface-container-low border-b border-surface-container flex flex-wrap items-center gap-2">
+        <div className="p-3.5 bg-[#0d1613] border-b border-emerald-500/20 flex flex-wrap items-center gap-2">
           <form onSubmit={handleSearch} className="flex-1 min-w-[220px] flex gap-1.5">
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search village, tehsil, city (e.g., Okara, Pakistan)"
-              className="flex-1 px-3 py-1.5 rounded-lg bg-white border border-surface-container text-body-sm text-on-surface outline-none"
+              className="flex-1 px-3 py-1.5 rounded-lg bg-[#111c18] border border-emerald-500/25 text-body-sm text-white placeholder:text-emerald-200/40 outline-none focus:border-emerald-400"
             />
             <button
               type="submit"
               disabled={searching}
-              className="px-3 py-1.5 rounded-lg bg-primary text-on-primary font-label-sm font-bold"
+              className="px-3 py-1.5 rounded-lg bg-emerald-500 text-slate-950 font-label-sm font-extrabold"
             >
               {searching ? '...' : 'Find'}
             </button>
@@ -249,18 +249,18 @@ export default function SatelliteFieldModal({ isOpen, onClose, onApplyArea }) {
           <button
             type="button"
             onClick={handleUseMyGps}
-            className="px-3 py-1.5 rounded-lg bg-white border border-surface-container hover:border-secondary text-primary font-label-sm font-bold flex items-center gap-1"
+            className="px-3 py-1.5 rounded-lg bg-[#111c18] border border-emerald-500/25 hover:border-emerald-400 text-emerald-200 font-label-sm font-bold flex items-center gap-1"
           >
-            <span className="material-symbols-outlined text-[16px]">my_location</span>
+            <span className="material-symbols-outlined text-[16px] text-emerald-400">my_location</span>
             <span>My GPS</span>
           </button>
 
-          <div className="flex items-center bg-white rounded-lg border border-surface-container p-0.5">
+          <div className="flex items-center bg-[#111c18] rounded-lg border border-emerald-500/25 p-0.5">
             <button
               type="button"
               onClick={() => setTileLayerMode('esri')}
               className={`px-2.5 py-1 rounded-md font-label-sm text-[11px] font-bold ${
-                tileLayerMode === 'esri' ? 'bg-secondary text-on-secondary' : 'text-on-surface-variant'
+                tileLayerMode === 'esri' ? 'bg-emerald-500 text-slate-950' : 'text-emerald-100/70'
               }`}
             >
               HD Satellite
@@ -269,7 +269,7 @@ export default function SatelliteFieldModal({ isOpen, onClose, onApplyArea }) {
               type="button"
               onClick={() => setTileLayerMode('sentinel')}
               className={`px-2.5 py-1 rounded-md font-label-sm text-[11px] font-bold ${
-                tileLayerMode === 'sentinel' ? 'bg-secondary text-on-secondary' : 'text-on-surface-variant'
+                tileLayerMode === 'sentinel' ? 'bg-emerald-500 text-slate-950' : 'text-emerald-100/70'
               }`}
             >
               Sentinel-2
@@ -280,7 +280,7 @@ export default function SatelliteFieldModal({ isOpen, onClose, onApplyArea }) {
             type="button"
             onClick={() => setPoints((prev) => prev.slice(0, -1))}
             disabled={points.length === 0}
-            className="px-2.5 py-1.5 rounded-lg bg-white border border-surface-container disabled:opacity-40 font-label-sm font-bold text-primary"
+            className="px-2.5 py-1.5 rounded-lg bg-[#111c18] border border-emerald-500/25 disabled:opacity-40 font-label-sm font-bold text-emerald-200"
           >
             Undo
           </button>
@@ -288,7 +288,7 @@ export default function SatelliteFieldModal({ isOpen, onClose, onApplyArea }) {
             type="button"
             onClick={() => setPoints([])}
             disabled={points.length === 0}
-            className="px-2.5 py-1.5 rounded-lg bg-white border border-surface-container disabled:opacity-40 font-label-sm font-bold text-rose-700"
+            className="px-2.5 py-1.5 rounded-lg bg-[#111c18] border border-rose-500/30 disabled:opacity-40 font-label-sm font-bold text-rose-300"
           >
             Clear
           </button>
@@ -298,37 +298,37 @@ export default function SatelliteFieldModal({ isOpen, onClose, onApplyArea }) {
         <div className="flex-1 grid grid-cols-1 lg:grid-cols-12 min-h-[360px] overflow-y-auto">
           <div className="lg:col-span-8 relative min-h-[320px]">
             <div ref={mapContainerRef} className="w-full h-full min-h-[320px]" />
-            <div className="absolute bottom-3 left-3 z-[400] bg-black/75 text-white px-3 py-1.5 rounded-lg text-[11px] font-medium pointer-events-none">
+            <div className="absolute bottom-3 left-3 z-[400] bg-black/80 border border-emerald-500/30 text-emerald-100 px-3 py-1.5 rounded-lg text-[11px] font-medium pointer-events-none">
               Tap/click corners of your field on the map ({points.length} points marked)
             </div>
           </div>
 
-          <div className="lg:col-span-4 p-4 bg-surface-container-low border-t lg:border-t-0 lg:border-l border-surface-container flex flex-col justify-between gap-3">
+          <div className="lg:col-span-4 p-4 bg-[#0d1613] border-t lg:border-t-0 lg:border-l border-emerald-500/20 flex flex-col justify-between gap-3">
             <div className="space-y-3">
-              <div className="rounded-xl bg-white border border-surface-container p-3 space-y-2">
-                <div className="font-label-sm text-[11px] font-bold text-secondary uppercase">
+              <div className="rounded-xl bg-[#111c18] border border-emerald-500/25 p-3 space-y-2">
+                <div className="font-label-sm text-[11px] font-bold text-emerald-400 uppercase">
                   Measured Polygon Area
                 </div>
                 <div className="grid grid-cols-2 gap-2">
-                  <div className="p-2 rounded-lg bg-emerald-50 border border-emerald-200">
-                    <div className="text-[10px] font-bold text-emerald-800">ACRES (ایکڑ)</div>
-                    <div className="font-data-mono text-lg font-extrabold text-emerald-950">
+                  <div className="p-2 rounded-lg bg-emerald-500/10 border border-emerald-500/30">
+                    <div className="text-[10px] font-bold text-emerald-300">ACRES (ایکڑ)</div>
+                    <div className="font-data-mono text-lg font-extrabold text-white">
                       {units.acres}
                     </div>
                   </div>
-                  <div className="p-2 rounded-lg bg-sky-50 border border-sky-200">
-                    <div className="text-[10px] font-bold text-sky-800">KANALS (کنال)</div>
-                    <div className="font-data-mono text-lg font-extrabold text-sky-950">
+                  <div className="p-2 rounded-lg bg-sky-500/10 border border-sky-500/30">
+                    <div className="text-[10px] font-bold text-sky-300">KANALS (کنال)</div>
+                    <div className="font-data-mono text-lg font-extrabold text-white">
                       {units.kanals}
                     </div>
                   </div>
-                  <div className="p-2 rounded-lg bg-surface-container-low border border-surface-container">
-                    <div className="text-[10px] font-bold text-on-surface-variant">HECTARES</div>
-                    <div className="font-data-mono text-sm font-bold text-primary">{units.hectares} ha</div>
+                  <div className="p-2 rounded-lg bg-[#090f0d] border border-emerald-500/20">
+                    <div className="text-[10px] font-bold text-emerald-200/60">HECTARES</div>
+                    <div className="font-data-mono text-sm font-bold text-emerald-100">{units.hectares} ha</div>
                   </div>
-                  <div className="p-2 rounded-lg bg-surface-container-low border border-surface-container">
-                    <div className="text-[10px] font-bold text-on-surface-variant">SQ. METERS</div>
-                    <div className="font-data-mono text-sm font-bold text-primary">
+                  <div className="p-2 rounded-lg bg-[#090f0d] border border-emerald-500/20">
+                    <div className="text-[10px] font-bold text-emerald-200/60">SQ. METERS</div>
+                    <div className="font-data-mono text-sm font-bold text-emerald-100">
                       {units.sqMeters.toLocaleString()} m²
                     </div>
                   </div>
@@ -339,38 +339,38 @@ export default function SatelliteFieldModal({ isOpen, onClose, onApplyArea }) {
                 type="button"
                 disabled={satLoading}
                 onClick={handleFetchSentinelAndWeather}
-                className="w-full py-2 px-3 rounded-xl bg-primary hover:bg-primary-container text-on-primary font-label-sm font-bold flex items-center justify-center gap-1.5"
+                className="w-full py-2 px-3 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-400/40 text-sky-200 font-label-sm font-bold flex items-center justify-center gap-1.5"
               >
-                <span className="material-symbols-outlined text-[17px]">satellite_alt</span>
+                <span className="material-symbols-outlined text-[17px] text-sky-400">satellite_alt</span>
                 <span>{satLoading ? 'Querying Sentinel-2 & Weather...' : 'Fetch Sentinel-2 & Spray Weather'}</span>
               </button>
 
               {satError && (
-                <div className="p-2.5 rounded-lg bg-amber-50 border border-amber-300 text-[12px] text-amber-900">
+                <div className="p-2.5 rounded-lg bg-amber-500/15 border border-amber-400/40 text-[12px] text-amber-200">
                   {satError}
                 </div>
               )}
 
               {sentinelInfo && (
-                <div className="rounded-xl bg-white border border-surface-container p-3 space-y-1.5 text-[12px]">
-                  <div className="font-bold text-primary flex items-center justify-between">
+                <div className="rounded-xl bg-[#111c18] border border-emerald-500/25 p-3 space-y-1.5 text-[12px]">
+                  <div className="font-bold text-white flex items-center justify-between">
                     <span>🛰️ Sentinel-2 L2A Scene</span>
-                    <span className="font-data-mono text-[10px] px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-900">
+                    <span className="font-data-mono text-[10px] px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300">
                       {sentinelInfo.datetime}
                     </span>
                   </div>
-                  <div className="text-on-surface-variant font-data-mono text-[11px] truncate" title={sentinelInfo.id}>
+                  <div className="text-emerald-100/65 font-data-mono text-[11px] truncate" title={sentinelInfo.id}>
                     ID: {sentinelInfo.id}
                   </div>
-                  <div className="flex justify-between text-[11px]">
-                    <span>Cloud Cover: <strong>{sentinelInfo.cloudCover ?? '—'}%</strong></span>
-                    <span>Tile: <strong>{sentinelInfo.mgrsTile}</strong></span>
+                  <div className="flex justify-between text-[11px] text-emerald-100/80">
+                    <span>Cloud Cover: <strong className="text-white">{sentinelInfo.cloudCover ?? '—'}%</strong></span>
+                    <span>Tile: <strong className="text-white">{sentinelInfo.mgrsTile}</strong></span>
                   </div>
                   {sentinelInfo.thumbnailUrl && (
                     <img
                       src={sentinelInfo.thumbnailUrl}
                       alt="Sentinel-2 preview"
-                      className="w-full h-24 object-cover rounded-lg border border-surface-container mt-1"
+                      className="w-full h-24 object-cover rounded-lg border border-emerald-500/20 mt-1"
                     />
                   )}
                 </div>
@@ -380,8 +380,8 @@ export default function SatelliteFieldModal({ isOpen, onClose, onApplyArea }) {
                 <div
                   className={`rounded-xl border p-3 text-[12px] space-y-1 ${
                     weatherInfo.spraySafe
-                      ? 'bg-emerald-50 border-emerald-300 text-emerald-950'
-                      : 'bg-amber-50 border-amber-300 text-amber-950'
+                      ? 'bg-emerald-500/10 border-emerald-400/40 text-emerald-200'
+                      : 'bg-amber-500/10 border-amber-400/40 text-amber-200'
                   }`}
                 >
                   <div className="font-bold flex items-center justify-between">
@@ -402,7 +402,7 @@ export default function SatelliteFieldModal({ isOpen, onClose, onApplyArea }) {
               type="button"
               disabled={points.length < 3}
               onClick={handleApply}
-              className="w-full py-2.5 px-4 rounded-xl bg-secondary hover:bg-secondary/90 disabled:opacity-40 text-on-secondary font-label-md font-bold shadow-sm"
+              className="w-full py-2.5 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 disabled:opacity-40 text-slate-950 font-label-md font-extrabold shadow-[0_0_18px_rgba(16,185,129,0.25)]"
             >
               {points.length < 3
                 ? `Mark ${3 - points.length} more corner${3 - points.length > 1 ? 's' : ''} on map`

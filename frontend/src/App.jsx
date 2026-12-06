@@ -1,5 +1,4 @@
-import React, { useEffect, useState } from 'react';
-import Sidebar from './components/Sidebar';
+import React, { useEffect, useRef, useState } from 'react';
 import Header from './components/Header';
 import CameraModal from './components/CameraModal';
 import FieldScanner from './pages/FieldScanner';
@@ -16,9 +15,11 @@ export default function App() {
   const [currentView, setCurrentView] = useState('field-scanner'); // 'field-scanner' | 'scan-history'
   const [searchQuery, setSearchQuery] = useState('');
   const [isCameraModalOpen, setIsCameraModalOpen] = useState(false);
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [isSatelliteModalOpen, setIsSatelliteModalOpen] = useState(false);
+  const [satelliteSummary, setSatelliteSummary] = useState(null);
   const [toastMessage, setToastMessage] = useState(null);
   const [cloudServices, setCloudServices] = useState(null);
+  const globalUploadInputRef = useRef(null);
 
   // Client-side ONNX Runtime Web engine state
   const [engineStatus, setEngineStatus] = useState({
@@ -119,8 +120,10 @@ export default function App() {
       provider: diagnosis.provider,
       severity_stage: diagnosis.severity_stage,
       compromised_pct: diagnosis.compromised_pct,
+      lesion_metrics: diagnosis.lesion_metrics,
       sector: diagnosis.detected_sector,
       gps_coordinates: diagnosis.gps_coordinates,
+      satellite_field: satelliteSummary,
       pakistan_market: diagnosis.pakistan_market,
     };
     downloadJsonFile(`AgriVision_Diagnosis_${diagnosis.scan_id}.json`, exportPayload);
@@ -132,17 +135,32 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-surface font-body-md text-on-surface antialiased flex flex-col">
+    <div className="min-h-screen bg-[#090f0d] font-body-md text-emerald-50 antialiased flex flex-col">
       {/* Toast Banner */}
       {toastMessage && (
-        <div className="fixed bottom-6 right-6 bg-primary text-on-primary px-4 py-3 rounded-xl shadow-2xl flex items-center gap-3 z-[70] border border-secondary-fixed/30 max-w-sm print:hidden">
-          <span className="material-symbols-outlined text-secondary-fixed text-[22px]">check_circle</span>
+        <div className="fixed bottom-6 right-6 bg-[#111c18] text-emerald-50 px-4 py-3 rounded-xl shadow-2xl flex items-center gap-3 z-[70] border border-emerald-400/40 max-w-sm print:hidden">
+          <span className="material-symbols-outlined text-emerald-400 text-[22px]">check_circle</span>
           <div>
             <div className="font-label-md font-bold text-white">AgriVision AI</div>
-            <div className="font-body-sm text-[12px] opacity-95 text-on-primary-container">{toastMessage}</div>
+            <div className="font-body-sm text-[12px] text-emerald-200/80">{toastMessage}</div>
           </div>
         </div>
       )}
+
+      {/* Hidden quick-upload input triggered from top HUD bar */}
+      <input
+        ref={globalUploadInputRef}
+        type="file"
+        accept="image/*"
+        className="hidden"
+        onClick={(e) => {
+          e.target.value = '';
+        }}
+        onChange={(e) => {
+          const f = e.target.files?.[0];
+          if (f) handleDiagnoseFile(f);
+        }}
+      />
 
       {/* Real Webcam Camera Reticle Modal */}
       <CameraModal
@@ -151,54 +169,61 @@ export default function App() {
         onCapture={handleCaptureFromCamera}
       />
 
-      {/* Focused Sidebar (Only Working Modules) */}
-      <Sidebar
+      {/* Full-Width Slim Top Telemetry Command Bar (Design 2 Enhanced) */}
+      <Header
         currentView={currentView}
         setCurrentView={setCurrentView}
+        searchQuery={searchQuery}
+        setSearchQuery={setSearchQuery}
         engineStatus={engineStatus}
-        isMobileOpen={isMobileMenuOpen}
-        onCloseMobile={() => setIsMobileMenuOpen(false)}
+        diagnosis={diagnosis}
+        satelliteSummary={satelliteSummary}
+        onTriggerUpload={() => {
+          setCurrentView('field-scanner');
+          globalUploadInputRef.current?.click();
+        }}
+        onOpenCamera={() => {
+          setCurrentView('field-scanner');
+          setIsCameraModalOpen(true);
+        }}
+        onOpenSatellite={() => {
+          setCurrentView('field-scanner');
+          setIsSatelliteModalOpen(true);
+        }}
+        onExportDiagnosis={handleExportDiagnosis}
+        onPrintPrescription={handlePrintPrescription}
       />
 
-      {/* Main Content Area */}
-      <div className="lg:pl-72 print:pl-0 flex-1 flex flex-col">
-        <Header
-          currentView={currentView}
-          searchQuery={searchQuery}
-          setSearchQuery={setSearchQuery}
-          engineStatus={engineStatus}
-          hasDiagnosis={!!diagnosis}
-          onExportDiagnosis={handleExportDiagnosis}
-          onPrintPrescription={handlePrintPrescription}
-          onOpenMobileMenu={() => setIsMobileMenuOpen(true)}
-        />
-
-        <main className="w-full pt-16 print:pt-0 bg-surface px-3 sm:px-gutter-desktop flex-1">
-          {currentView === 'field-scanner' ? (
-            <FieldScanner
-              samples={CALIBRATION_SAMPLES}
-              diagnosis={diagnosis}
-              isAnalyzing={isAnalyzing}
-              errorMessage={errorMessage}
-              engineStatus={engineStatus}
-              cloudServices={cloudServices}
-              onDiagnoseFile={handleDiagnoseFile}
-              onDiagnoseSample={handleDiagnoseSample}
-              onOpenCamera={() => setIsCameraModalOpen(true)}
-              onExportDiagnosis={handleExportDiagnosis}
-              onPrintPrescription={handlePrintPrescription}
-              onInvalidFile={(msg) => setErrorMessage(msg)}
-            />
-          ) : (
-            <ScanHistory
-              searchQuery={searchQuery}
-              showToast={showToast}
-              cloudServices={cloudServices}
-              onOpenScanner={() => setCurrentView('field-scanner')}
-            />
-          )}
-        </main>
-      </div>
+      {/* Full-Width Bento HUD Workspace */}
+      <main className="w-full pt-16 print:pt-0 bg-[#090f0d] px-3 sm:px-6 flex-1 max-w-[1600px] mx-auto">
+        {currentView === 'field-scanner' ? (
+          <FieldScanner
+            samples={CALIBRATION_SAMPLES}
+            diagnosis={diagnosis}
+            isAnalyzing={isAnalyzing}
+            errorMessage={errorMessage}
+            engineStatus={engineStatus}
+            cloudServices={cloudServices}
+            isSatelliteModalOpen={isSatelliteModalOpen}
+            setIsSatelliteModalOpen={setIsSatelliteModalOpen}
+            satelliteSummary={satelliteSummary}
+            setSatelliteSummary={setSatelliteSummary}
+            onDiagnoseFile={handleDiagnoseFile}
+            onDiagnoseSample={handleDiagnoseSample}
+            onOpenCamera={() => setIsCameraModalOpen(true)}
+            onExportDiagnosis={handleExportDiagnosis}
+            onPrintPrescription={handlePrintPrescription}
+            onInvalidFile={(msg) => setErrorMessage(msg)}
+          />
+        ) : (
+          <ScanHistory
+            searchQuery={searchQuery}
+            showToast={showToast}
+            cloudServices={cloudServices}
+            onOpenScanner={() => setCurrentView('field-scanner')}
+          />
+        )}
+      </main>
     </div>
   );
 }
