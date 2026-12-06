@@ -28,6 +28,9 @@ const OVERRIDE_SECTORS = [
   'Sector D-3 (Highland Corn Parcel)',
   'Sector E-1 (East Valley Vineyard)',
   'Sector F-2 (Citrus Grove)',
+  'Sector G-1 (Punjab Wheat Belt — Sahiwal/Multan)',
+  'Sector G-2 (Kallar Basmati Belt — Gujranwala)',
+  'Sector G-3 (Southern Cotton Belt — Bahawalpur)',
 ];
 
 function cleanUrdu(text) {
@@ -297,7 +300,7 @@ export default function FieldScanner({
             {engineStatus?.provider || 'ONNX Edge WASM'}
           </span>
           <span className="font-data-mono text-[11px] text-emerald-100/70">
-            38 Classes • Image Lesion Rate • Sentinel-2 + Pakistani Agro Market
+            51 Crop &amp; Disease Classes • PK Wheat/Rice/Cotton • Sentinel-2 + PK Market
           </span>
         </div>
 

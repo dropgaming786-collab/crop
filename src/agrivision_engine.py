@@ -49,7 +49,20 @@ PATHOLOGY_METADATA = {
     "Tomato___Target_Spot": ("Corynespora cassiicola", "11+27 (Famoxadone + Cymoxanil)", "1.5 kg/ha", "200 L/ha", 12, "Stem cankers & fruit lesions"),
     "Tomato___Tomato_Yellow_Leaf_Curl_Virus": ("Tomato yellow leaf curl virus (TYLCV)", "IRAC 23 (Spirotetramat 240SC)", "0.6 mL/L", "200 L/ha", 12, "Total blossom drop & plant stunting"),
     "Tomato___Tomato_mosaic_virus": ("Tomato mosaic virus (ToMV)", "Non-chemical (20% Skim Milk wash)", "Tool Sanitization", "Manual", 0, "Systemic viral stunting"),
-    "Tomato___healthy": ("Solanum lycopersicum", "None", "None", "None", 0, "None (Clean Canopy)")
+    "Tomato___healthy": ("Solanum lycopersicum", "None", "None", "None", 0, "None (Clean Canopy)"),
+    "Cotton___Alternaria_leaf_spot": ("Alternaria macrospora", "11+03 (Azoxystrobin + Difenoconazole)", "200 ml/acre", "200 L/ha", 12, "Premature boll shedding"),
+    "Cotton___Bacterial_blight": ("Xanthomonas citri pv. malvacearum", "M01 (Copper + Kasugamycin)", "500 g/acre", "200 L/ha", 24, "Angular spot & black-arm boll rot"),
+    "Cotton___Fusarium_wilt": ("Fusarium oxysporum f. sp. vasinfectum", "01 (Thiophanate-Methyl)", "500 g/acre", "200 L/ha", 24, "Vascular wilting"),
+    "Cotton___Verticillium_wilt": ("Verticillium dahliae", "01 (Carbendazim + Potash)", "450 g/acre", "200 L/ha", 24, "Leaf bronzing & yield drop"),
+    "Cotton___healthy": ("Gossypium hirsutum", "None", "None", "None", 0, "None (Clean Canopy)"),
+    "Rice___Bacterial_leaf_blight": ("Xanthomonas oryzae pv. oryzae", "M01 (Copper + Kasugamycin)", "400 g/acre", "200 L/ha", 24, "Kresek wilt & sterile panicles"),
+    "Rice___Brown_spot": ("Bipolaris oryzae", "03 (Propiconazole)", "200 ml/acre", "200 L/ha", 12, "Grain spotting"),
+    "Rice___Leaf_blast": ("Magnaporthe oryzae", "11+03 (Azoxystrobin + Tebuconazole)", "200 ml/acre", "200 L/ha", 12, "Neck blast breakage"),
+    "Rice___healthy": ("Oryza sativa", "None", "None", "None", 0, "None (Clean Canopy)"),
+    "Wheat___Brown_rust": ("Puccinia triticina", "03+11 (Propiconazole)", "200 ml/acre", "180 L/ha", 12, "Shriveled grain"),
+    "Wheat___Loose_smut": ("Ustilago tritici", "03 (Difenoconazole)", "150 ml/acre", "180 L/ha", 12, "Seed smut carryover"),
+    "Wheat___Yellow_rust": ("Puccinia striiformis", "03+11 (Azoxystrobin + Tebuconazole)", "200 ml/acre", "180 L/ha", 12, "Rapid stripe rust epidemic"),
+    "Wheat___healthy": ("Triticum aestivum", "None", "None", "None", 0, "None (Clean Canopy)")
 }
 
 
@@ -150,6 +163,27 @@ def auto_detect_sector(crop: str, class_name: str) -> Tuple[str, str, str]:
             "Sector D-1 (Legume Rotation Field)",
             "43.8225° N, 116.3140° W",
             "No-Till Broadacre Parcel #11"
+        )
+
+    elif "wheat" in crop_lower:
+        return (
+            "Sector G-1 (Punjab Wheat Belt — Sahiwal/Multan)",
+            "30.6682° N, 73.1114° E",
+            "Irrigated Rabi Canal Block #5"
+        )
+
+    elif "rice" in crop_lower:
+        return (
+            "Sector G-2 (Kallar Basmati Belt — Gujranwala)",
+            "32.1877° N, 74.1945° E",
+            "Paddy Flooded Basin #8"
+        )
+
+    elif "cotton" in crop_lower:
+        return (
+            "Sector G-3 (Southern Cotton Belt — Bahawalpur)",
+            "29.3956° N, 71.6836° E",
+            "Kharif Ridge Furrow Block #3"
         )
 
     else:

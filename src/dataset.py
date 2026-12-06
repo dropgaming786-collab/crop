@@ -17,6 +17,7 @@ from src.config import (
     CLASS_NAMES,
     PLANTVILLAGE_DIR,
     PLANTDOC_DIR,
+    PAK_CROPS_DIR,
     FIELDPLANT_DIR,
     BATCH_SIZE,
     NUM_WORKERS,
@@ -178,6 +179,7 @@ def compute_class_weights(samples: List[Tuple[str, int]], num_classes: int = len
 def build_datasets(
     pv_dir: Path = PLANTVILLAGE_DIR,
     pd_dir: Optional[Path] = PLANTDOC_DIR,
+    pak_dir: Optional[Path] = PAK_CROPS_DIR,
     fp_dir: Optional[Path] = FIELDPLANT_DIR,
     train_ratio: float = 0.85
 ) -> Dict:
@@ -185,10 +187,12 @@ def build_datasets(
     Builds training, validation, and held-out cross-domain test datasets.
     """
     pv_samples = scan_directory(pv_dir)
+    pak_samples = scan_directory(pak_dir) if pak_dir and pak_dir.exists() else []
+    pd_samples = scan_directory(pd_dir) if pd_dir and pd_dir.exists() else []
 
-    if not pv_samples:
-        print(f"⚠️  No images found in PlantVillage directory: {pv_dir}")
-        print("    Run `python data/download_datasets.py` to fetch datasets.")
+    if not pv_samples and not pak_samples:
+        print(f"⚠️  No images found in PlantVillage or PakCrops directories.")
+        print("    Run `python data/prepare_all_datasets.py` to fetch datasets.")
         return {
             "train_dataset": None,
             "val_dataset": None,
@@ -199,18 +203,23 @@ def build_datasets(
         }
 
     # 1. Leaf-group split PlantVillage into train & val
-    pv_train, pv_val = leaf_group_split(pv_samples, train_ratio=train_ratio)
+    pv_train, pv_val = leaf_group_split(pv_samples, train_ratio=train_ratio) if pv_samples else ([], [])
     print(f"📊 PlantVillage samples: {len(pv_samples)} total -> {len(pv_train)} train, {len(pv_val)} val")
 
-    # 2. Bridge Domain: Mix in PlantDoc into training set if available
-    train_samples = list(pv_train)
-    if pd_dir and pd_dir.exists():
-        pd_samples = scan_directory(pd_dir)
-        if pd_samples:
-            print(f"🌿 Incorporating {len(pd_samples)} PlantDoc bridge images into training.")
-            train_samples.extend(pd_samples)
+    # 2. Split Pakistani Crops (Wheat, Rice, Cotton) cleanly into train & val
+    pak_train, pak_val = leaf_group_split(pak_samples, train_ratio=train_ratio) if pak_samples else ([], [])
+    if pak_samples:
+        print(f"🇵🇰 Pakistani Crops (Wheat/Rice/Cotton): {len(pak_samples)} total -> {len(pak_train)} train, {len(pak_val)} val")
 
-    # 3. Held-out Cross-Domain Test: FieldPlant (NEVER in training)
+    # 3. Bridge Domain: Split PlantDoc + BCDD field images 85/15 into train + val
+    pd_train, pd_val = leaf_group_split(pd_samples, train_ratio=train_ratio) if pd_samples else ([], [])
+    if pd_samples:
+        print(f"🌿 PlantDoc/Field Bridge images: {len(pd_samples)} total -> {len(pd_train)} train, {len(pd_val)} val")
+
+    train_samples = list(pv_train) + list(pak_train) + list(pd_train)
+    val_samples = list(pv_val) + list(pak_val) + list(pd_val)
+
+    # 4. Held-out Cross-Domain Test: FieldPlant (NEVER in training)
     fp_samples = []
     if fp_dir and fp_dir.exists():
         fp_samples = scan_directory(fp_dir)
@@ -221,7 +230,7 @@ def build_datasets(
     class_weights = compute_class_weights(train_samples, len(CLASS_NAMES))
 
     train_ds = PlantDiseaseDataset(train_samples, transform=get_train_transform())
-    val_ds = PlantDiseaseDataset(pv_val, transform=get_val_transform())
+    val_ds = PlantDiseaseDataset(val_samples, transform=get_val_transform())
     fp_test_ds = PlantDiseaseDataset(fp_samples, transform=get_val_transform()) if fp_samples else None
 
     return {
@@ -246,12 +255,14 @@ def build_dataloaders(
     if datasets["train_dataset"] is None:
         return datasets
 
+    use_persist = num_workers > 0
     train_loader = DataLoader(
         datasets["train_dataset"],
         batch_size=batch_size,
         shuffle=True,
         num_workers=num_workers,
-        pin_memory=pin_memory,
+        pin_memory=False,
+        persistent_workers=use_persist,
         drop_last=True
     )
 
@@ -260,7 +271,8 @@ def build_dataloaders(
         batch_size=batch_size,
         shuffle=False,
         num_workers=num_workers,
-        pin_memory=pin_memory
+        pin_memory=False,
+        persistent_workers=use_persist
     )
 
     fp_loader = None

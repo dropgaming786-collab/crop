@@ -37,7 +37,20 @@
     "Tomato___Target_Spot",
     "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
     "Tomato___Tomato_mosaic_virus",
-    "Tomato___healthy"
+    "Tomato___healthy",
+    "Cotton___Alternaria_leaf_spot",
+    "Cotton___Bacterial_blight",
+    "Cotton___Fusarium_wilt",
+    "Cotton___Verticillium_wilt",
+    "Cotton___healthy",
+    "Rice___Bacterial_leaf_blight",
+    "Rice___Brown_spot",
+    "Rice___Leaf_blast",
+    "Rice___healthy",
+    "Wheat___Brown_rust",
+    "Wheat___Loose_smut",
+    "Wheat___Yellow_rust",
+    "Wheat___healthy"
   ],
   "display_names": {
     "Apple___Apple_scab": "Apple — Apple scab",
@@ -77,7 +90,20 @@
     "Tomato___Target_Spot": "Tomato — Target Spot",
     "Tomato___Tomato_Yellow_Leaf_Curl_Virus": "Tomato — Tomato Yellow Leaf Curl Virus",
     "Tomato___Tomato_mosaic_virus": "Tomato — Tomato mosaic virus",
-    "Tomato___healthy": "Tomato — healthy"
+    "Tomato___healthy": "Tomato — healthy",
+    "Cotton___Alternaria_leaf_spot": "Cotton — Alternaria Leaf Spot",
+    "Cotton___Bacterial_blight": "Cotton — Bacterial Blight",
+    "Cotton___Fusarium_wilt": "Cotton — Fusarium Wilt",
+    "Cotton___Verticillium_wilt": "Cotton — Verticillium Wilt",
+    "Cotton___healthy": "Cotton — healthy",
+    "Rice___Bacterial_leaf_blight": "Rice — Bacterial Leaf Blight",
+    "Rice___Brown_spot": "Rice — Brown Spot",
+    "Rice___Leaf_blast": "Rice — Leaf Blast",
+    "Rice___healthy": "Rice — healthy",
+    "Wheat___Brown_rust": "Wheat — Brown Rust",
+    "Wheat___Loose_smut": "Wheat — Loose Smut",
+    "Wheat___Yellow_rust": "Wheat — Yellow (Stripe) Rust",
+    "Wheat___healthy": "Wheat — healthy"
   },
   "confidence_threshold": 0.75,
   "metadata": {
@@ -379,6 +405,110 @@
     },
     "Tomato___healthy": {
       "scientific_name": "Solanum lycopersicum",
+      "frac_code": "None",
+      "dosage": "None",
+      "spray_volume": "None",
+      "rei_hours": 0,
+      "co_infection_risk": "None (Clean Canopy)"
+    },
+    "Cotton___Alternaria_leaf_spot": {
+      "scientific_name": "Alternaria macrospora",
+      "frac_code": "11+03 (Azoxystrobin + Difenoconazole)",
+      "dosage": "200 ml/acre",
+      "spray_volume": "200 L/ha",
+      "rei_hours": 12,
+      "co_infection_risk": "Premature boll shedding & foliar blight"
+    },
+    "Cotton___Bacterial_blight": {
+      "scientific_name": "Xanthomonas citri pv. malvacearum",
+      "frac_code": "M01 (Copper Oxychloride + Kasugamycin)",
+      "dosage": "500 g/acre",
+      "spray_volume": "200 L/ha",
+      "rei_hours": 24,
+      "co_infection_risk": "Angular leaf spot & boll black-arm rot"
+    },
+    "Cotton___Fusarium_wilt": {
+      "scientific_name": "Fusarium oxysporum f. sp. vasinfectum",
+      "frac_code": "01 (Thiophanate-Methyl / Carbendazim)",
+      "dosage": "500 g/acre drench/spray",
+      "spray_volume": "200 L/ha",
+      "rei_hours": 24,
+      "co_infection_risk": "Vascular browning & sudden plant wilting"
+    },
+    "Cotton___Verticillium_wilt": {
+      "scientific_name": "Verticillium dahliae",
+      "frac_code": "01+NPK (Carbendazim + Potash Boost)",
+      "dosage": "400 g/acre",
+      "spray_volume": "200 L/ha",
+      "rei_hours": 24,
+      "co_infection_risk": "Marginal tiger-stripe chlorosis & yield loss"
+    },
+    "Cotton___healthy": {
+      "scientific_name": "Gossypium hirsutum",
+      "frac_code": "None",
+      "dosage": "None",
+      "spray_volume": "None",
+      "rei_hours": 0,
+      "co_infection_risk": "None (Clean Canopy)"
+    },
+    "Rice___Bacterial_leaf_blight": {
+      "scientific_name": "Xanthomonas oryzae pv. oryzae",
+      "frac_code": "M01 (Copper Hydroxide / Kasugamycin)",
+      "dosage": "400 g/acre",
+      "spray_volume": "200 L/ha",
+      "rei_hours": 24,
+      "co_infection_risk": "Kresek seedling wilt & white sterile panicles"
+    },
+    "Rice___Brown_spot": {
+      "scientific_name": "Bipolaris oryzae",
+      "frac_code": "03 (Propiconazole / Difenoconazole)",
+      "dosage": "200 ml/acre",
+      "spray_volume": "200 L/ha",
+      "rei_hours": 12,
+      "co_infection_risk": "Grain discoloration & potash deficiency stress"
+    },
+    "Rice___Leaf_blast": {
+      "scientific_name": "Magnaporthe oryzae",
+      "frac_code": "11+03 (Azoxystrobin + Tebuconazole / Tricyclazole)",
+      "dosage": "200 ml/acre",
+      "spray_volume": "200 L/ha",
+      "rei_hours": 12,
+      "co_infection_risk": "Neck blast & severe panicle breakage"
+    },
+    "Rice___healthy": {
+      "scientific_name": "Oryza sativa (Basmati / IRRI)",
+      "frac_code": "None",
+      "dosage": "None",
+      "spray_volume": "None",
+      "rei_hours": 0,
+      "co_infection_risk": "None (Clean Canopy)"
+    },
+    "Wheat___Brown_rust": {
+      "scientific_name": "Puccinia triticina",
+      "frac_code": "03+11 (Propiconazole / Azoxystrobin + Tebuconazole)",
+      "dosage": "200 ml/acre",
+      "spray_volume": "180 L/ha",
+      "rei_hours": 12,
+      "co_infection_risk": "Shriveled wheat grain & 20-40% yield loss"
+    },
+    "Wheat___Loose_smut": {
+      "scientific_name": "Ustilago tritici",
+      "frac_code": "03 (Tebuconazole / Difenoconazole Seed + Foliar)",
+      "dosage": "150 ml/acre",
+      "spray_volume": "180 L/ha",
+      "rei_hours": 12,
+      "co_infection_risk": "Black spore-filled ears & next-season seed infection"
+    },
+    "Wheat___Yellow_rust": {
+      "scientific_name": "Puccinia striiformis f. sp. tritici",
+      "frac_code": "03+11 (Tebuconazole + Trifloxystrobin / Propiconazole)",
+      "dosage": "200 ml/acre",
+      "spray_volume": "180 L/ha",
+      "rei_hours": 12,
+      "co_infection_risk": "Rapid yellow stripe epidemic across Punjab wheat belt"
+    },
+    "Wheat___healthy": {
+      "scientific_name": "Triticum aestivum",
       "frac_code": "None",
       "dosage": "None",
       "spray_volume": "None",

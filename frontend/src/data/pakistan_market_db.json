@@ -1499,5 +1499,460 @@
       "معمول کی آبپاشی کا شیڈول قائم رکھیں۔"
     ],
     "dealers": "اینگرو اور فوجی فرٹیلائزر کے تمام ایجنٹ اور ڈیلر۔"
+  },
+  "Cotton___Alternaria_leaf_spot": {
+    "crop_urdu": "کپاس (Cotton)",
+    "disease_urdu": "کپاس کا الٹرنیریا دھبہ (Cotton Alternaria Leaf Spot)",
+    "is_healthy": false,
+    "urgency": "میڈیم سے ہائی ترجیح — ٹینڈے گرنے سے بچاؤ کے لیے فوری سپرے",
+    "symptoms_urdu": "پتوں پر گول بھورے رنگ کے حلقہ دار دھبے جو پتے خشک کر دیتے ہیں۔",
+    "top_brands": [
+      {
+        "brand": "Four Brothers Bumper (بمپر)",
+        "company": "Four Brothers Agri Services Pakistan (فور برادرز)",
+        "origin": "Pakistani Company",
+        "active": "Azoxystrobin 20% + Difenoconazole 12.5%",
+        "dose_acre": "200 ml فی ایکڑ",
+        "tank_20l": "40 ml فی ڈولکی",
+        "price_pkr": "Rs. 1,850 (250 ml پیک)",
+        "role": "کپاس کے پتوں کے دھبوں کا معیاری پاکستانی علاج"
+      },
+      {
+        "brand": "Tara Mancozeb 80% WP (تارہ مینکوزیب)",
+        "company": "Tara Group Pakistan (تارہ گروپ)",
+        "origin": "Pakistani Company",
+        "active": "Mancozeb 80% WP",
+        "dose_acre": "600 - 800 گرام فی ایکڑ",
+        "tank_20l": "120 گرام فی ڈولکی",
+        "price_pkr": "Rs. 1,100 (1 کلو پیک)",
+        "role": "کم خرچ حفاظتی فنگس کش سپرے"
+      },
+      {
+        "brand": "Amistar Top (ایمسٹار ٹاپ)",
+        "company": "Syngenta Pakistan (سنجینٹا)",
+        "origin": "Multinational (Pakistan)",
+        "active": "Azoxystrobin + Difenoconazole",
+        "dose_acre": "200 ml فی ایکڑ",
+        "tank_20l": "40 ml فی ڈولکی",
+        "price_pkr": "Rs. 2,500 (250 ml پیک)",
+        "role": "دوہرے اثر والا سسٹمک فنگس کش"
+      }
+    ],
+    "desi_organic": [
+      "کپاس میں پوٹاش کھاد کا استعمال کریں تاکہ پتے بیماری کے خلاف مضبوط ہوں۔",
+      "متاثرہ نچلے پتے اور جڑی بوٹیاں کھیت سے صاف کریں۔"
+    ],
+    "dealers": "ملتان، بہاولپور، رحیم یار خان، وہاڑی اور سکھر کے کپاس زرعی مراکز۔"
+  },
+  "Cotton___Bacterial_blight": {
+    "crop_urdu": "کپاس (Cotton)",
+    "disease_urdu": "کپاس کا بیکٹیریل جھلساؤ (Cotton Bacterial Blight)",
+    "is_healthy": false,
+    "urgency": "ہائی ترجیح — بارش اور نمی کے بعد تیزی سے پھیلتا ہے",
+    "symptoms_urdu": "پتوں پر کونے دار گہرے سبز اور بھورے پانی جیسے دھبے اور ٹہنیوں پر سیاہ داغ۔",
+    "top_brands": [
+      {
+        "brand": "Four Brothers Copper Oxychloride 50% WP",
+        "company": "Four Brothers Agri Services Pakistan (فور برادرز)",
+        "origin": "Pakistani Company",
+        "active": "Copper Oxychloride 50% WP",
+        "dose_acre": "500 گرام فی ایکڑ",
+        "tank_20l": "100 گرام فی ڈولکی",
+        "price_pkr": "Rs. 980 (500 گرام پیک)",
+        "role": "بیکٹیریل بلائٹ روکنے کے لیے پاکستانی کاپر سپرے"
+      },
+      {
+        "brand": "Sohni Dharti Copper + Kasugamycin",
+        "company": "Sohni Dharti International (سوہنی دھرتی)",
+        "origin": "Pakistani Company",
+        "active": "Copper Oxychloride + Kasugamycin",
+        "dose_acre": "400 گرام فی ایکڑ",
+        "tank_20l": "80 گرام فی ڈولکی",
+        "price_pkr": "Rs. 1,100 (500 گرام پیک)",
+        "role": "بیکٹیریل جراثیم کے خاتمے کا دوہرا فارمولا"
+      },
+      {
+        "brand": "Kocide 3000 (کوسائیڈ)",
+        "company": "Corteva Agriscience / FMC Pakistan",
+        "origin": "Multinational (Pakistan)",
+        "active": "Copper Hydroxide 46%",
+        "dose_acre": "400 گرام فی ایکڑ",
+        "tank_20l": "80 گرام فی ڈولکی",
+        "price_pkr": "Rs. 1,650 (500 گرام پیک)",
+        "role": "اعلیٰ معیار کا حفاظتی کاپر"
+      }
+    ],
+    "desi_organic": [
+      "زیادہ نائٹروجن (یوریا) کے بے جا استعمال سے گریز کریں۔",
+      "بوائی کے وقت بیج کو تیزاب اور فنگس کش دوا سے صاف کر کے کاشت کریں۔"
+    ],
+    "dealers": "جنوبی پنجاب اور سندھ کے تمام منظور شدہ ایگری ڈیلرز۔"
+  },
+  "Cotton___Fusarium_wilt": {
+    "crop_urdu": "کپاس (Cotton)",
+    "disease_urdu": "کپاس کا اکھیڑا / مرجھاؤ (Cotton Fusarium Wilt)",
+    "is_healthy": false,
+    "urgency": "ہائی ترجیح — جڑوں کا مرض ہے، فوری فلڈ یا ڈرنچ کریں",
+    "symptoms_urdu": "پتوں کا کناروں سے پیلا ہو کر مرجھانا اور پودے کا سوکھ جانا۔",
+    "top_brands": [
+      {
+        "brand": "Evyol Thiophanate-Methyl 70% WP",
+        "company": "Evyol Group Pakistan (ایویول گروپ)",
+        "origin": "Pakistani Company",
+        "active": "Thiophanate-Methyl 70% WP",
+        "dose_acre": "500 گرام فی ایکڑ",
+        "tank_20l": "100 گرام فی ڈولکی / فلڈ",
+        "price_pkr": "Rs. 1,150 (500 گرام پیک)",
+        "role": "اکھیڑا اور جڑ کی پھپھوندی روکنے کے لیے پاکستانی حل"
+      },
+      {
+        "brand": "Auriga Carbendazim 50% WP",
+        "company": "Auriga Group Pakistan (اوریگا گروپ)",
+        "origin": "Pakistani Company",
+        "active": "Carbendazim 50% WP",
+        "dose_acre": "500 گرام فی ایکڑ",
+        "tank_20l": "100 گرام فی ڈولکی",
+        "price_pkr": "Rs. 900 (500 گرام پیک)",
+        "role": "کم خرچ سسٹمک پھپھوندی کش"
+      }
+    ],
+    "desi_organic": [
+      "فصلوں کا ہیر پھیر کریں اور کھیت میں پانی کھڑا نہ ہونے دیں۔",
+      "پوٹاش اور زنک کا استعمال پودے کی جڑوں کو طاقت دیتا ہے۔"
+    ],
+    "dealers": "ملتان، لودھراں اور بہاولنگر زرعی منڈیاں۔"
+  },
+  "Cotton___Verticillium_wilt": {
+    "crop_urdu": "کپاس (Cotton)",
+    "disease_urdu": "کپاس کا ورٹیسیلیم مرجھاؤ (Verticillium Wilt)",
+    "is_healthy": false,
+    "urgency": "ہائی ترجیح",
+    "symptoms_urdu": "پتوں کی رگوں کے درمیان پیلاہٹ اور بھورے دھبے (ٹائیگر اسٹرپ)، ٹینڈے قبل از وقت کھل جانا۔",
+    "top_brands": [
+      {
+        "brand": "Auriga Carbendazim 50% WP",
+        "company": "Auriga Group Pakistan (اوریگا گروپ)",
+        "origin": "Pakistani Company",
+        "active": "Carbendazim 50% WP",
+        "dose_acre": "400 - 500 گرام فی ایکڑ",
+        "tank_20l": "80 گرام فی ڈولکی",
+        "price_pkr": "Rs. 900 (500 گرام پیک)",
+        "role": "ورٹیسیلیم فنگس کی روک تھام"
+      },
+      {
+        "brand": "Topsin-M 70 WP (ٹاپسن ایم)",
+        "company": "Arysta / Ali Akbar Group",
+        "origin": "Pakistani Company",
+        "active": "Thiophanate-Methyl 70%",
+        "dose_acre": "500 گرام فی ایکڑ",
+        "tank_20l": "100 گرام فی ڈولکی",
+        "price_pkr": "Rs. 1,450 (500 گرام پیک)",
+        "role": "معتبر سسٹمک علاج"
+      }
+    ],
+    "desi_organic": [
+      "زیادہ گرمی اور پانی کی کمی سے فصل کو بچائیں اور پوٹاش فلڈ کریں۔"
+    ],
+    "dealers": "جنوبی پنجاب ایگری ڈیلرز۔"
+  },
+  "Cotton___healthy": {
+    "crop_urdu": "کپاس (Cotton)",
+    "disease_urdu": "صحت مند کپاس (Healthy Cotton Leaf)",
+    "is_healthy": true,
+    "urgency": "بہترین حالت — زہر کے سپرے کی ضرورت نہیں",
+    "symptoms_urdu": "کپاس کے پتے چمکدار سبز اور ہر قسم کے دھبوں اور مرجھاؤ سے پاک ہیں۔",
+    "top_brands": [
+      {
+        "brand": "Sarsabz Zinc + Boron Foliar (سرسَبز)",
+        "company": "Fatima Fertilizer / Sarsabz (فاطمہ فرٹیلائزر)",
+        "origin": "Pakistani Company",
+        "active": "Chelated Zinc + Boron",
+        "dose_acre": "250 ml فی ایکڑ",
+        "tank_20l": "50 ml فی ڈولکی",
+        "price_pkr": "Rs. 950 (250 ml پیک)",
+        "role": "ٹینڈوں کی تعداد اور روئی کا وزن بڑھانے والا پاکستانی ٹانک"
+      },
+      {
+        "brand": "Engro Zarkhez / NPK 20:20:20",
+        "company": "Engro Fertilizers (اینگرو پاکستان)",
+        "origin": "Pakistani Company",
+        "active": "Balanced NPK + Micronutrients",
+        "dose_acre": "1 سے 2 کلو فی ایکڑ",
+        "tank_20l": "150 گرام فی ڈولکی",
+        "price_pkr": "Rs. 1,350 (1 کلو پیک)",
+        "role": "پھول اور ٹینڈے گرنے سے بچاؤ"
+      }
+    ],
+    "desi_organic": [
+      "سفید مکھی اور گلابی سنڈی کی باقاعدہ نگرانی (Pest Scouting) جاری رکھیں۔"
+    ],
+    "dealers": "سرسَبز اور اینگرو فرنچائزز۔"
+  },
+  "Rice___Bacterial_leaf_blight": {
+    "crop_urdu": "دھان / چاول (Rice)",
+    "disease_urdu": "دھان کا بیکٹیریل پتوں کا جھلساؤ (Bacterial Leaf Blight)",
+    "is_healthy": false,
+    "urgency": "فوری توجہ — باسمتی دھان کی پیداوار کو شدید متاثر کرتا ہے",
+    "symptoms_urdu": "پتوں کے کناروں سے پیلی اور سفید لکیریں نیچے کی طرف پھیلتی ہیں اور پتے سوکھ جاتے ہیں۔",
+    "top_brands": [
+      {
+        "brand": "Sohni Dharti Copper + Kasugamycin",
+        "company": "Sohni Dharti International (سوہنی دھرتی)",
+        "origin": "Pakistani Company",
+        "active": "Copper Oxychloride + Kasugamycin",
+        "dose_acre": "400 گرام فی ایکڑ",
+        "tank_20l": "80 گرام فی ڈولکی",
+        "price_pkr": "Rs. 1,100 (500 گرام پیک)",
+        "role": "دھان کے بیکٹیریل بلائٹ کا بہترین پاکستانی حل"
+      },
+      {
+        "brand": "Four Brothers Copper Oxychloride 50% WP",
+        "company": "Four Brothers Agri Services Pakistan (فور برادرز)",
+        "origin": "Pakistani Company",
+        "active": "Copper Oxychloride 50% WP",
+        "dose_acre": "500 گرام فی ایکڑ",
+        "tank_20l": "100 گرام فی ڈولکی",
+        "price_pkr": "Rs. 980 (500 گرام پیک)",
+        "role": "کم قیمت کاپر پروٹیکشن"
+      }
+    ],
+    "desi_organic": [
+      "کھیت سے زائد پانی نکال دیں اور یوریا کھاد عارضی طور پر بند کر دیں۔",
+      "پوٹاش (SOP) کا استعمال مرض کے پھیلاؤ کو روکتا ہے۔"
+    ],
+    "dealers": "گوجرانوالہ، سیالکوٹ، شیخوپورہ، حافظ آباد اور نارووال کے چاول بیج و دوا مراکز۔"
+  },
+  "Rice___Brown_spot": {
+    "crop_urdu": "دھان / چاول (Rice)",
+    "disease_urdu": "دھان کا بھورا دھبہ (Rice Brown Spot)",
+    "is_healthy": false,
+    "urgency": "میڈیم ترجیح — پوٹاش اور زنک کی کمی سے بڑھتا ہے",
+    "symptoms_urdu": "پتوں پر تل کے دانے جیسے گہرے بھورے دھبے جن کے گرد ہلکا پیلا ہالہ ہوتا ہے۔",
+    "top_brands": [
+      {
+        "brand": "Tara Propiconazole 25% EC (تارہ پروپیکونازول)",
+        "company": "Tara Group Pakistan (تارہ گروپ)",
+        "origin": "Pakistani Company",
+        "active": "Propiconazole 25% EC",
+        "dose_acre": "200 ml فی ایکڑ",
+        "tank_20l": "40 ml فی ڈولکی",
+        "price_pkr": "Rs. 1,180 (250 ml پیک)",
+        "role": "بھورے دھبوں کا سستا اور مؤثر پاکستانی علاج"
+      },
+      {
+        "brand": "Tilt 250 EC (ٹلٹ)",
+        "company": "Syngenta Pakistan (سنجینٹا)",
+        "origin": "Multinational (Pakistan)",
+        "active": "Propiconazole 25% EC",
+        "dose_acre": "200 ml فی ایکڑ",
+        "tank_20l": "40 ml فی ڈولکی",
+        "price_pkr": "Rs. 1,680 (250 ml پیک)",
+        "role": "دھان کے دھبوں کا معروف برانڈ"
+      }
+    ],
+    "desi_organic": [
+      "زنک سلفیٹ اور پوٹاش کا استعمال یقینی بنائیں کیونکہ بھورا دھبہ کمزور زمین میں زیادہ آتا ہے۔"
+    ],
+    "dealers": "کالر بیلٹ (گوجرانوالہ، مریدکے، اوکاڑہ) کے زرعی مراکز۔"
+  },
+  "Rice___Leaf_blast": {
+    "crop_urdu": "دھان / چاول (Rice)",
+    "disease_urdu": "دھان کا بھبھکا / پتوں کا بلاسٹ (Rice Leaf Blast)",
+    "is_healthy": false,
+    "urgency": "انتہائی ہائی ترجیح — سُپر باسمتی میں مونجی خالی کر دیتا ہے",
+    "symptoms_urdu": "پتوں پر آنکھ کی شکل کے بھورے کناروں اور سرمئی درمیان والے دھبے جو پودا جلا دیتے ہیں۔",
+    "top_brands": [
+      {
+        "brand": "Four Brothers Bumper (بمپر)",
+        "company": "Four Brothers Agri Services Pakistan (فور برادرز)",
+        "origin": "Pakistani Company",
+        "active": "Azoxystrobin + Difenoconazole",
+        "dose_acre": "200 ml فی ایکڑ",
+        "tank_20l": "40 ml فی ڈولکی",
+        "price_pkr": "Rs. 1,850 (250 ml پیک)",
+        "role": "رائس بلاسٹ کے خلاف مؤثر پاکستانی سسٹمک سپرے"
+      },
+      {
+        "brand": "Sayban Tebuconazole + Trifloxystrobin",
+        "company": "Auriga / Sayban Group Pakistan (سائبان)",
+        "origin": "Pakistani Company",
+        "active": "Tebuconazole + Trifloxystrobin",
+        "dose_acre": "80 گرام فی ایکڑ",
+        "tank_20l": "16 گرام فی ڈولکی",
+        "price_pkr": "Rs. 1,450 (150 گرام پیک)",
+        "role": "پتوں اور گردن کے بلاسٹ کا دوہرا علاج"
+      },
+      {
+        "brand": "Nativo 75 WG (نیٹیوو)",
+        "company": "Bayer Pakistan (بائر پاکستان)",
+        "origin": "Multinational (Pakistan)",
+        "active": "Tebuconazole + Trifloxystrobin",
+        "dose_acre": "65 - 80 گرام فی ایکڑ",
+        "tank_20l": "15 گرام فی ڈولکی",
+        "price_pkr": "Rs. 1,950 (150 گرام پیک)",
+        "role": "باسمتی دھان میں بلاسٹ کا نمبر 1 تحفظ"
+      }
+    ],
+    "desi_organic": [
+      "گوبھ کے وقت رات کی شبنم میں یوریا ہرگز نہ ڈالیں۔",
+      "متوازن آبپاشی رکھیں اور کھیت کو مکمل خشک نہ ہونے دیں۔"
+    ],
+    "dealers": "گوجرانوالہ، شیخوپورہ، لاڑکانہ اور بدین زرعی ڈیلرز۔"
+  },
+  "Rice___healthy": {
+    "crop_urdu": "دھان / چاول (Rice)",
+    "disease_urdu": "صحت مند دھان (Healthy Rice Leaf)",
+    "is_healthy": true,
+    "urgency": "بہترین حالت — کسی زہر کی ضرورت نہیں",
+    "symptoms_urdu": "دھان کے پتے ہرے اور بلاسٹ یا بیکٹیریل بلائٹ سے پاک ہیں۔",
+    "top_brands": [
+      {
+        "brand": "Sona Urea + Zinc (سونا یوریا)",
+        "company": "FFC (فوجی فرٹیلائزر کمپنی)",
+        "origin": "Pakistani Company",
+        "active": "Nitrogen + Chelated Zinc",
+        "dose_acre": "1 بوری فی ایکڑ",
+        "tank_20l": "کھیت میں چھٹہ کریں",
+        "price_pkr": "Rs. 4,650 فی بوری",
+        "role": "شگوفے اور سٹے کی بہترین نشوونما"
+      }
+    ],
+    "desi_organic": [
+      "پنیری منتقلی کے 15 دن بعد زنک کا استعمال لازمی کریں۔"
+    ],
+    "dealers": "تمام FFC سونا ڈیلرز۔"
+  },
+  "Wheat___Brown_rust": {
+    "crop_urdu": "گندم (Wheat)",
+    "disease_urdu": "گندم کی بھوری کنگی (Wheat Brown / Leaf Rust)",
+    "is_healthy": false,
+    "urgency": "ہائی ترجیح — دانہ بننے کے عمل کو متاثر کرتی ہے",
+    "symptoms_urdu": "پتوں کی اوپری سطح پر بکھرے ہوئے گول نارنجی بھورے چھالے (پاوڈر نما زنگ)۔",
+    "top_brands": [
+      {
+        "brand": "Tara Propiconazole 25% EC (تارہ پروپیکونازول)",
+        "company": "Tara Group Pakistan (تارہ گروپ)",
+        "origin": "Pakistani Company",
+        "active": "Propiconazole 25% EC",
+        "dose_acre": "200 ml فی ایکڑ",
+        "tank_20l": "40 ml فی ڈولکی",
+        "price_pkr": "Rs. 1,180 (250 ml پیک)",
+        "role": "گندم کی کنگی کا کم خرچ پاکستانی سسٹمک علاج"
+      },
+      {
+        "brand": "Tilt 250 EC (ٹلٹ)",
+        "company": "Syngenta Pakistan (سنجینٹا)",
+        "origin": "Multinational (Pakistan)",
+        "active": "Propiconazole 25% EC",
+        "dose_acre": "200 ml فی ایکڑ",
+        "tank_20l": "40 ml فی ڈولکی",
+        "price_pkr": "Rs. 1,680 (250 ml پیک)",
+        "role": "کنگی کے خلاف فوری روک تھام"
+      }
+    ],
+    "desi_organic": [
+      "شروع میں صرف متاثرہ ٹکڑوں (Hotspots) پر سپرے کریں تاکہ بیماری پورے کھیت میں نہ پھیلے۔"
+    ],
+    "dealers": "پنجاب اور سندھ کے تمام گندم زرعی مراکز۔"
+  },
+  "Wheat___Loose_smut": {
+    "crop_urdu": "گندم (Wheat)",
+    "disease_urdu": "گندم کی کانگیاری (Wheat Loose Smut)",
+    "is_healthy": false,
+    "urgency": "میڈیم ترجیح — اگلے سیزن کے بیج کو محفوظ بنانا ضروری ہے",
+    "symptoms_urdu": "گندم کے سٹے دانوں کے بجائے سیاہ کوئلے جیسے سفوف میں تبدیل ہو جاتے ہیں۔",
+    "top_brands": [
+      {
+        "brand": "Four Brothers Difenoconazole 25% EC",
+        "company": "Four Brothers Agri Services Pakistan (فور برادرز)",
+        "origin": "Pakistani Company",
+        "active": "Difenoconazole 25% EC",
+        "dose_acre": "150 ml فی ایکڑ",
+        "tank_20l": "30 ml فی ڈولکی",
+        "price_pkr": "Rs. 1,250 (250 ml پیک)",
+        "role": "آئندہ بیج کو کانگیاری سے بچانے کے لیے سسٹمک دوا"
+      },
+      {
+        "brand": "Evyol Thiophanate-Methyl 70% WP",
+        "company": "Evyol Group Pakistan (ایویول گروپ)",
+        "origin": "Pakistani Company",
+        "active": "Thiophanate-Methyl 70% WP",
+        "dose_acre": "200 گرام فی ایکڑ",
+        "tank_20l": "40 گرام فی ڈولکی",
+        "price_pkr": "Rs. 1,150 (500 گرام پیک)",
+        "role": "فنگس کے بیضوں کا پھیلاؤ کم کرنے والی دوا"
+      }
+    ],
+    "desi_organic": [
+      "کالے سٹوں والے پودوں پر پلاسٹک کا شاپر چڑھا کر جڑ سے اکھاڑ کر جلا دیں یا دبا دیں۔",
+      "اس کھیت سے اگلے سال کا بیج ہرگز نہ رکھیں۔"
+    ],
+    "dealers": "پنجاب سیڈ کارپوریشن اور مقامی ڈیلرز۔"
+  },
+  "Wheat___Yellow_rust": {
+    "crop_urdu": "گندم (Wheat)",
+    "disease_urdu": "گندم کی زرد کنگی (Wheat Yellow / Stripe Rust)",
+    "is_healthy": false,
+    "urgency": "انتہائی ہائی ترجیح — 72 گھنٹوں میں پورے کھیت میں پھیل کر پیداوار آدھی کر سکتی ہے",
+    "symptoms_urdu": "پتوں پر لمبائی کے رخ زرد/پیلی دھاری دار لائنیں جن پر ہلدی جیسا پیلا سفوف نظر آتا ہے۔",
+    "top_brands": [
+      {
+        "brand": "Four Brothers Bumper (بمپر)",
+        "company": "Four Brothers Agri Services Pakistan (فور برادرز)",
+        "origin": "Pakistani Company",
+        "active": "Azoxystrobin + Difenoconazole",
+        "dose_acre": "200 ml فی ایکڑ",
+        "tank_20l": "40 ml فی ڈولکی",
+        "price_pkr": "Rs. 1,850 (250 ml پیک)",
+        "role": "زرد کنگی کا تیز رفتار پاکستانی ڈبل ایکشن علاج"
+      },
+      {
+        "brand": "Tara Propiconazole 25% EC (تارہ پروپیکونازول)",
+        "company": "Tara Group Pakistan (تارہ گروپ)",
+        "origin": "Pakistani Company",
+        "active": "Propiconazole 25% EC",
+        "dose_acre": "200 ml فی ایکڑ",
+        "tank_20l": "40 ml فی ڈولکی",
+        "price_pkr": "Rs. 1,180 (250 ml پیک)",
+        "role": "معیاری اور کفایتی زرد کنگی کش سپرے"
+      },
+      {
+        "brand": "Nativo 75 WG (نیٹیوو)",
+        "company": "Bayer Pakistan (بائر پاکستان)",
+        "origin": "Multinational (Pakistan)",
+        "active": "Tebuconazole + Trifloxystrobin",
+        "dose_acre": "65 گرام فی ایکڑ",
+        "tank_20l": "13 گرام فی ڈولکی",
+        "price_pkr": "Rs. 1,950 (150 گرام پیک)",
+        "role": "کنگی کے ساتھ پتے کی سبزگی بحال رکھنے والی دوا"
+      }
+    ],
+    "desi_organic": [
+      "آئندہ سال کنگی کے خلاف مزاحمت والی اقسام (جیسے Akbar-19, Dilkash-20, Subhani-21) کاشت کریں۔"
+    ],
+    "dealers": "ساہیوال، سرگودھا، چکوال، ملتان اور پشاور کے تمام منظور شدہ ایگری ڈیلرز۔"
+  },
+  "Wheat___healthy": {
+    "crop_urdu": "گندم (Wheat)",
+    "disease_urdu": "صحت مند گندم (Healthy Wheat Leaf)",
+    "is_healthy": true,
+    "urgency": "بہترین حالت — کنگی سے 100% محفوظ",
+    "symptoms_urdu": "گندم کے پتے چوڑے، سرسبز اور زرد یا بھوری کنگی سے مکمل پاک ہیں۔",
+    "top_brands": [
+      {
+        "brand": "Sarsabz CAN + Potash Foliar (سرسَبز)",
+        "company": "Fatima Fertilizer / Sarsabz (فاطمہ فرٹیلائزر)",
+        "origin": "Pakistani Company",
+        "active": "NPK + Trace Nutrients",
+        "dose_acre": "1 کلو فی ایکڑ سپرے",
+        "tank_20l": "200 گرام فی ڈولکی",
+        "price_pkr": "Rs. 1,250 (1 کلو پیک)",
+        "role": "گوبھ کے مرحلے پر سٹے اور دانے کی بھرائی کے لیے"
+      }
+    ],
+    "desi_organic": [
+      "موسمِ بہار میں بارشوں کے بعد کنگی کی نگرانی جاری رکھیں۔"
+    ],
+    "dealers": "فاطمہ فرٹیلائزر (سرسَبز) اور اینگرو مراکز۔"
   }
 }

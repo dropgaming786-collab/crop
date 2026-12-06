@@ -24,3 +24,11 @@ ENV/
 # Large documents & local temp outputs
 *.docx
 test_comp.jpg
+
+# Raw training datasets (downloaded via data/prepare_all_datasets.py)
+data/plantvillage/
+data/plantdoc/
+data/pak_crops/
+data/bcdd_raw/
+data/*.parquet
+models/mobilenetv3_38cls_backup.pth

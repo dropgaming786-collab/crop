@@ -16,6 +16,7 @@ APP_DIR = PROJECT_ROOT / "app"
 # Dataset paths
 PLANTVILLAGE_DIR = DATA_DIR / "plantvillage"
 PLANTDOC_DIR = DATA_DIR / "plantdoc"
+PAK_CROPS_DIR = DATA_DIR / "pak_crops"
 FIELDPLANT_DIR = DATA_DIR / "fieldplant"
 
 # Model artifacts
@@ -26,10 +27,10 @@ CLASS_NAMES_PATH = MODELS_DIR / "class_names.json"
 METRICS_PATH = RESULTS_DIR / "metrics_report.json"
 
 # ─── Model & Training Hyperparameters ───────────────────────────
-NUM_CLASSES = 38
+NUM_CLASSES = 51
 IMAGE_SIZE = 224
 BATCH_SIZE = 64          # Fits in RX 580 4GB VRAM for MobileNetV3-Small
-NUM_WORKERS = 8          # Saturate Ryzen 5 5600X 12 threads
+NUM_WORKERS = 4          # Balanced for Windows DirectML DataLoader
 PIN_MEMORY = True
 
 # Training
@@ -87,6 +88,20 @@ CLASS_NAMES = [
     "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
     "Tomato___Tomato_mosaic_virus",
     "Tomato___healthy",
+    # Pakistani Major Staple & Cash Crops (Cotton, Rice, Wheat)
+    "Cotton___Alternaria_leaf_spot",
+    "Cotton___Bacterial_blight",
+    "Cotton___Fusarium_wilt",
+    "Cotton___Verticillium_wilt",
+    "Cotton___healthy",
+    "Rice___Bacterial_leaf_blight",
+    "Rice___Brown_spot",
+    "Rice___Leaf_blast",
+    "Rice___healthy",
+    "Wheat___Brown_rust",
+    "Wheat___Loose_smut",
+    "Wheat___Yellow_rust",
+    "Wheat___healthy",
 ]
 
 # Human-readable display names

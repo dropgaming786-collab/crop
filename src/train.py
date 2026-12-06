@@ -155,6 +155,27 @@ def plot_curves(history: Dict[str, List[float]], save_path: Path):
     plt.close()
 
 
+def init_from_checkpoint(model: nn.Module, ckpt_path: Path):
+    """Transfers matching backbone & partial classifier weights when expanding num_classes."""
+    if not ckpt_path or not ckpt_path.exists():
+        return
+    state = torch.load(ckpt_path, map_location="cpu", weights_only=False)
+    src = state.get("model_state_dict", state) if isinstance(state, dict) else state
+    dst = model.state_dict()
+    copied = 0
+    for k, v in src.items():
+        if k in dst:
+            if dst[k].shape == v.shape:
+                dst[k].copy_(v)
+                copied += 1
+            elif len(v.shape) >= 1 and len(dst[k].shape) == len(v.shape) and dst[k].shape[1:] == v.shape[1:]:
+                n = min(dst[k].shape[0], v.shape[0])
+                dst[k][:n].copy_(v[:n])
+                copied += 1
+    model.load_state_dict(dst)
+    print(f"🔄 Initialized {copied} tensors from {ckpt_path.name} (preserving prior crop knowledge)")
+
+
 def train(
     epochs: int = EPOCHS,
     batch_size: int = BATCH_SIZE,
@@ -163,7 +184,8 @@ def train(
     freeze_epochs: int = FREEZE_EPOCHS,
     patience: int = EARLY_STOP_PATIENCE,
     force_cpu: bool = False,
-    subset: int = None
+    subset: int = None,
+    init_checkpoint: Path = None
 ):
     """
     Main training routine.
@@ -187,6 +209,8 @@ def train(
 
     # Build model
     model = build_model(num_classes=NUM_CLASSES, pretrained=True)
+    if init_checkpoint:
+        init_from_checkpoint(model, init_checkpoint)
     total_p, trainable_p = count_parameters(model)
     print(f"🧠 MobileNetV3-Small built: {total_p:,} total parameters ({trainable_p:,} trainable)")
 
@@ -254,12 +278,12 @@ def train(
             print(f"⭐ New Best Model! Macro F1: {val_f1:.2%} -> Saving to {BEST_MODEL_PATH}")
             # Save state dict cleanly
             torch.save({
-                "epoch": epoch,
+                "epoch": int(epoch),
                 "model_state_dict": model.cpu().state_dict(),
-                "val_macro_f1": val_f1,
-                "val_acc": val_acc,
-                "val_loss": val_loss,
-                "num_classes": NUM_CLASSES
+                "val_macro_f1": float(val_f1),
+                "val_acc": float(val_acc),
+                "val_loss": float(val_loss),
+                "num_classes": int(NUM_CLASSES)
             }, BEST_MODEL_PATH)
             model.to(device)
         else:
@@ -280,6 +304,8 @@ if __name__ == "__main__":
     parser.add_argument("--epochs", type=int, default=EPOCHS, help="Number of training epochs")
     parser.add_argument("--batch-size", type=int, default=BATCH_SIZE, help="Batch size")
     parser.add_argument("--lr", type=float, default=CLASSIFIER_LR, help="Classifier learning rate")
+    parser.add_argument("--freeze-epochs", type=int, default=FREEZE_EPOCHS, help="Frozen backbone epochs")
+    parser.add_argument("--init-checkpoint", type=Path, default=None, help="Optional checkpoint for backbone/class transfer")
     parser.add_argument("--cpu", action="store_true", help="Force CPU training")
     parser.add_argument("--subset", type=int, default=None, help="Quick test with subset of data")
     args = parser.parse_args()
@@ -288,6 +314,8 @@ if __name__ == "__main__":
         epochs=args.epochs,
         batch_size=args.batch_size,
         classifier_lr=args.lr,
+        freeze_epochs=args.freeze_epochs,
         force_cpu=args.cpu,
-        subset=args.subset
+        subset=args.subset,
+        init_checkpoint=args.init_checkpoint
     )

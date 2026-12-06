@@ -70,6 +70,30 @@ export const CALIBRATION_SAMPLES = [
     crop: 'Apple',
     status: 'healthy',
   },
+  {
+    filename: 'Wheat___Yellow_rust_real.jpg',
+    url: './sample_leaves/Wheat___Yellow_rust_real.jpg',
+    title: 'Wheat — Yellow Rust',
+    subtitle: 'Pakistani Staple Crop',
+    crop: 'Wheat',
+    status: 'infected',
+  },
+  {
+    filename: 'Rice___Leaf_blast_real.jpg',
+    url: './sample_leaves/Rice___Leaf_blast_real.jpg',
+    title: 'Rice — Leaf Blast',
+    subtitle: 'Basmati Belt Pathogen',
+    crop: 'Rice',
+    status: 'infected',
+  },
+  {
+    filename: 'Cotton___Bacterial_blight_real.jpg',
+    url: './sample_leaves/Cotton___Bacterial_blight_real.jpg',
+    title: 'Cotton — Bacterial Blight',
+    subtitle: 'Cash Crop Specimen',
+    crop: 'Cotton',
+    status: 'infected',
+  },
 ];
 
 let cachedSessionPromise = null;
@@ -134,6 +158,15 @@ function autoDetectSector(crop = '', className = '') {
   }
   if (c.includes('soybean')) {
     return { sector: 'Sector D-1 (Legume Rotation Field)', gps: '43.8225° N, 116.3140° W', zone: 'No-Till Broadacre Parcel #11' };
+  }
+  if (c.includes('wheat')) {
+    return { sector: 'Sector G-1 (Punjab Wheat Belt — Sahiwal/Multan)', gps: '30.6682° N, 73.1114° E', zone: 'Irrigated Rabi Canal Block #5' };
+  }
+  if (c.includes('rice')) {
+    return { sector: 'Sector G-2 (Kallar Basmati Belt — Gujranwala)', gps: '32.1877° N, 74.1945° E', zone: 'Paddy Flooded Basin #8' };
+  }
+  if (c.includes('cotton')) {
+    return { sector: 'Sector G-3 (Southern Cotton Belt — Bahawalpur)', gps: '29.3956° N, 71.6836° E', zone: 'Kharif Ridge Furrow Block #3' };
   }
   return { sector: 'Sector B-4 (Valley Greens — Main Parcel)', gps: '43.8142° N, 116.3218° W', zone: 'General Scouting Block' };
 }

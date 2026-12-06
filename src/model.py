@@ -90,7 +90,7 @@ def load_checkpoint(checkpoint_path: Path, num_classes: int = NUM_CLASSES, devic
     Loads saved weights into MobileNetV3-Small and sets eval mode.
     """
     model = build_model(num_classes=num_classes, pretrained=False)
-    state = torch.load(checkpoint_path, map_location="cpu", weights_only=True)
+    state = torch.load(checkpoint_path, map_location="cpu", weights_only=False)
     if "model_state_dict" in state:
         model.load_state_dict(state["model_state_dict"])
     else:
