@@ -19,7 +19,7 @@ export default function Header({
   const hasDiagnosis = Boolean(diagnosis);
 
   return (
-    <header className="fixed top-0 left-0 right-0 h-16 bg-[#0b1411]/95 backdrop-blur-xl z-40 flex items-center justify-between gap-3 px-3 sm:px-6 border-b border-emerald-500/20 shadow-[0_4px_24px_rgba(0,0,0,0.45)] select-none print:hidden">
+    <header className="fixed top-0 left-0 right-0 h-16 bg-[#0b1411]/82 backdrop-blur-xl z-40 flex items-center justify-between gap-3 px-3 sm:px-6 border-b border-emerald-500/20 shadow-[0_4px_24px_rgba(0,0,0,0.45)] select-none print:hidden">
       {/* Left: Brand + View Switcher */}
       <div className="flex items-center gap-3 min-w-0">
         <button

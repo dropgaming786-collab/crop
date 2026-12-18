@@ -787,12 +787,18 @@ export default function FieldScanner({
                 </div>
               )}
 
-              {/* Embedded Gemini AI Agronomist */}
-              {cloudServices?.gemini_ai === 'configured' && (
-                <div className="rounded-xl bg-[#090f0d] border border-emerald-400/30 p-3 space-y-2 print:hidden">
+              {/* Embedded NVIDIA NIM + Gemini AI Agronomist */}
+              {(cloudServices?.ai_agronomist === 'configured' ||
+                cloudServices?.nvidia_nim === 'configured' ||
+                cloudServices?.gemini_ai === 'configured') && (
+                <div className="rounded-xl bg-[#090f0d]/85 border border-emerald-400/30 p-3 space-y-2 print:hidden">
                   <div className="flex items-center justify-between gap-2">
                     <span className="font-data-mono text-[10px] uppercase font-bold text-emerald-300">
-                      Gemini AI Agronomist (EN/UR)
+                      {aiAdvisory?.provider
+                        ? `${aiAdvisory.provider} Agronomist (EN/UR)`
+                        : cloudServices?.nvidia_nim === 'configured'
+                        ? 'NVIDIA NIM + Gemini Agronomist (EN/UR)'
+                        : 'Gemini AI Agronomist (EN/UR)'}
                     </span>
                     <button
                       type="button"

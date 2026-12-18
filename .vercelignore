@@ -1,6 +1,7 @@
 # Exclude ONLY root-level Python/training files & artifacts (anchored with leading /)
 /app/
 /data/
+/demo-video/
 /models/
 /notebooks/
 /results/

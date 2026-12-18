@@ -135,7 +135,17 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#090f0d] font-body-md text-emerald-50 antialiased flex flex-col">
+    <div className="relative min-h-screen bg-[#090f0d] font-body-md text-emerald-50 antialiased flex flex-col">
+      {/* Lush Crop Fields Background Image + Atmospheric Vignette */}
+      <div
+        aria-hidden="true"
+        className="fixed inset-0 z-0 pointer-events-none bg-cover bg-center bg-no-repeat print:hidden"
+        style={{ backgroundImage: "url('./crop-fields-bg.jpg')" }}
+      />
+      <div
+        aria-hidden="true"
+        className="fixed inset-0 z-0 pointer-events-none bg-gradient-to-b from-[#07110d]/65 via-[#090f0d]/58 to-[#060d0a]/78 print:hidden"
+      />
       {/* Toast Banner */}
       {toastMessage && (
         <div className="fixed bottom-6 right-6 bg-[#111c18] text-emerald-50 px-4 py-3 rounded-xl shadow-2xl flex items-center gap-3 z-[70] border border-emerald-400/40 max-w-sm print:hidden">
@@ -195,7 +205,7 @@ export default function App() {
       />
 
       {/* Full-Width Bento HUD Workspace */}
-      <main className="w-full pt-16 print:pt-0 bg-[#090f0d] px-3 sm:px-6 flex-1 max-w-[1600px] mx-auto">
+      <main className="relative z-10 w-full pt-16 print:pt-0 px-3 sm:px-6 flex-1 max-w-[1600px] mx-auto">
         {currentView === 'field-scanner' ? (
           <FieldScanner
             samples={CALIBRATION_SAMPLES}

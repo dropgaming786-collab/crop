@@ -1,0 +1,94 @@
+{
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "totalFrames": 3790,
+  "totalDurationSec": 126.33,
+  "voice": "en-US-AndrewNeural",
+  "scenes": [
+    {
+      "index": 1,
+      "id": "intro",
+      "title": "The Agricultural Challenge & AgriVision AI",
+      "text": "Every season, farmers lose up to thirty percent of their harvest to late disease detection, slow lab delays, and blind chemical spraying. Meet AgriVision AI: an offline-first, precision edge crop diagnostic platform built to put instant plant pathology in every grower's hands.",
+      "audioFile": "audio/vo_1_intro.mp3",
+      "audioDurationSec": 15.72,
+      "startFrame": 0,
+      "durationInFrames": 493,
+      "startSec": 0.0,
+      "endSec": 16.43
+    },
+    {
+      "index": 2,
+      "id": "architecture",
+      "title": "51-Class MobileNetV3 & Edge ONNX Architecture",
+      "text": "Under the hood, AgriVision AI runs a custom transfer-learned MobileNetV3-Small model trained across fifty-one disease and health classes and seventeen crops, combining PlantVillage, PlantDoc, and Pakistani Wheat, Rice, and Cotton datasets totaling around sixty-seven thousand images. Exported to WebAssembly ONNX, it runs directly inside any browser with zero cloud dependency.",
+      "audioFile": "audio/vo_2_architecture.mp3",
+      "audioDurationSec": 22.87,
+      "startFrame": 493,
+      "durationInFrames": 707,
+      "startSec": 16.43,
+      "endSec": 40.0
+    },
+    {
+      "index": 3,
+      "id": "scanner",
+      "title": "Live Crop-Field HUD & Specimen Acquisition",
+      "text": "The AgriLab Precision Pro interface layers translucent telemetry cards over lush crop fields. Growers can drag and drop any leaf photo, capture live with a phone camera, or test calibration specimens. When photos are blurry, adaptive Laplacian deblurring and three-view test-time augmentation sharpen accuracy before classification.",
+      "audioFile": "audio/vo_3_scanner.mp3",
+      "audioDurationSec": 18.67,
+      "startFrame": 1200,
+      "durationInFrames": 581,
+      "startSec": 40.0,
+      "endSec": 59.37
+    },
+    {
+      "index": 4,
+      "id": "gradcam",
+      "title": "Grad-CAM Explainability & Pixel Severity Gauge",
+      "text": "Within milliseconds, the three-column Bento HUD delivers a clinical confidence gate and visual explainability. Column one overlays a seven-by-seven Grad-CAM heatmap directly onto the leaf to pinpoint exact lesions. Column two quantifies pixel-level disease severity, separating necrosis, chlorosis, and healthy tissue alongside FRAC chemical groups.",
+      "audioFile": "audio/vo_4_gradcam.mp3",
+      "audioDurationSec": 19.46,
+      "startFrame": 1781,
+      "durationInFrames": 605,
+      "startSec": 59.37,
+      "endSec": 79.53
+    },
+    {
+      "index": 5,
+      "id": "satellite_market",
+      "title": "Satellite Polygon Area & Pakistani Market Engine",
+      "text": "Column three connects pathology directly to farm economics. Growers can trace their field polygon for free on Sentinel-2 satellite imagery, check wind-safe spray conditions, and compute exact water tanks, medicine dosage, and Pakistani Rupee costs, complete with local brands, Urdu spray cards, and organic remedies.",
+      "audioFile": "audio/vo_5_satellite_market.mp3",
+      "audioDurationSec": 18.55,
+      "startFrame": 2386,
+      "durationInFrames": 578,
+      "startSec": 79.53,
+      "endSec": 98.8
+    },
+    {
+      "index": 6,
+      "id": "cloud_ai",
+      "title": "NVIDIA NIM Vision, Gemini & Cloud Telemetry",
+      "text": "For bilingual second opinions, AgriVision AI integrates NVIDIA NIM Vision and Google Gemini as an English and Urdu Chief Agronomist, while Neon Postgres and Vercel Blob synchronize scan history across devices, live on Vercel and open-source on GitHub.",
+      "audioFile": "audio/vo_6_cloud_ai.mp3",
+      "audioDurationSec": 14.71,
+      "startFrame": 2964,
+      "durationInFrames": 462,
+      "startSec": 98.8,
+      "endSec": 114.2
+    },
+    {
+      "index": 7,
+      "id": "outro",
+      "title": "AgriVision AI \u2014 Precision Edge Diagnostics",
+      "text": "Fast edge neural inference, explainable Grad-CAM, satellite field mapping, and localized farmer economics in one unified workspace. AgriVision AI: instant crop protection at the edge.",
+      "audioFile": "audio/vo_7_outro.mp3",
+      "audioDurationSec": 11.14,
+      "startFrame": 3426,
+      "durationInFrames": 364,
+      "startSec": 114.2,
+      "endSec": 126.33
+    }
+  ]
+}

@@ -5,6 +5,7 @@ export default async function handler(req, res) {
   setCorsHeaders(res);
   if (req.method === 'OPTIONS') return res.status(204).end();
 
+  const nvidiaConfigured = Boolean(process.env.NVIDIA_API_KEY);
   const geminiConfigured = Boolean(
     process.env.GEMINI_API_KEY ||
       process.env.GOOGLE_AI_STUDIO_API_KEY ||
@@ -33,7 +34,9 @@ export default async function handler(req, res) {
     services: {
       neon_postgres: dbConnected ? 'connected' : dbConfigured ? 'error' : 'not_configured',
       vercel_blob: blobConfigured ? 'configured' : 'not_configured',
+      nvidia_nim: nvidiaConfigured ? 'configured' : 'not_configured',
       gemini_ai: geminiConfigured ? 'configured' : 'not_configured',
+      ai_agronomist: nvidiaConfigured || geminiConfigured ? 'configured' : 'not_configured',
     },
     db_error: dbError,
   });

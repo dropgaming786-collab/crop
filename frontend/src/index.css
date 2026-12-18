@@ -52,6 +52,12 @@
   -webkit-font-smoothing: antialiased;
 }
 
+.hud-card {
+  background-color: rgba(14, 25, 21, 0.78) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
 /* Crisp light-background printing for Spray Parchi */
 @media print {
   html, body {
